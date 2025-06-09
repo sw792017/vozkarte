@@ -20,7 +20,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public RegisterUserDTO createUser(RegisterUserDTO userDTO){
 
-        User user = UserMapper.registerUserDtoToUser(userDTO, "USER");
+        User user = UserMapper.registerUserDtoToUser(userDTO, "ROLE_USER");
         if (userRepository.existsByEmail(userDTO.getEmail())) {
             throw new EmailAlreadyExistsException("Email već postoji.");
         }
@@ -33,7 +33,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public RegisterUserDTO createAdmin(RegisterUserDTO userDTO){
 
-        User user = UserMapper.registerUserDtoToUser(userDTO, "ADMIN");
+        User user = UserMapper.registerUserDtoToUser(userDTO, "ROLE_ADMIN");
         if (userRepository.existsByEmail(userDTO.getEmail())) {
             throw new EmailAlreadyExistsException("Email već postoji.");
         }
