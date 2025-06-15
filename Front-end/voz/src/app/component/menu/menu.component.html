@@ -1,0 +1,11 @@
+<nav>
+  <ul>
+    <li *ngIf="!user"> <!-- Ako korisnik nije logovan, prikazuje se dugme za login -->
+      <a routerLink="/login">Login</a>
+    </li>
+    <li *ngIf="user"> <!-- Ako korisnik je logovan, prikazuje se ime i prezime -->
+      <span>{{ user.firstName }} {{ user.lastName }}</span>
+      <a href="#" (click)="onLogout()">Logout</a>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,18 @@
+.login-form {
+  width: 300px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+.login-form div {
+  margin-bottom: 15px;
+}
+.login-form input {
+  width: 100%;
+  padding: 8px;
+}
+.login-form button {
+  width: 100%;
+  padding: 8px;
+}
