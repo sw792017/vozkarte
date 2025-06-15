@@ -1,0 +1,18 @@
+<div class="login-form">
+  <h2>Prijava</h2>
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+    <div>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" [(ngModel)]="email" required autocomplete="email" />
+    </div>
+
+    <div>
+      <label for="password">Lozinka:</label>
+      <input type="password" id="password" name="password" [(ngModel)]="password" required autocomplete="current-password" />
+    </div>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <button type="submit" [disabled]="form.invalid">Prijavi se</button>
+  </form>
+</div>
