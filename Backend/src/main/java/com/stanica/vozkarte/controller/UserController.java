@@ -31,27 +31,30 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletResponse response, HttpServletRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletRequest request) {
         try {
             User user = userService.findUserByEmail(loginDTO.getEmail());
 
             if (passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
-                // Stavljamo podatke u JSESSIONID cookie
                 HttpSession session = request.getSession(true);
                 session.setAttribute("userId", user.getId());
                 session.setAttribute("role", user.getRole());
 
-                List<SimpleGrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()));
-                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(user.getEmail(), null, authorities);
-                SecurityContextHolder.getContext().setAuthentication(auth);
-
-                return ResponseEntity.ok("Uspješan login");
+                UserDTO userDTO = userService.getUserById(user.getId()); // napravi DTO sa osnovnim podacima
+                return ResponseEntity.ok(userDTO);
             } else {
                 return new ResponseEntity<>("Pogrešan email ili lozinka", HttpStatus.UNAUTHORIZED);
             }
         } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
+    }
+
+    @PostMapping("/logout")//verujem da ima na 2 logout-a. jedan je ovde a drugi u mislim auth nesto ili nzm
+    public ResponseEntity<?> logout(HttpServletRequest request) {
+        request.getSession().invalidate(); // Briše sesiju
+        SecurityContextHolder.clearContext(); // Briše autentifikaciju iz konteksta
+        return ResponseEntity.ok("Uspješan logout");
     }
 
     @PostMapping("/register")
