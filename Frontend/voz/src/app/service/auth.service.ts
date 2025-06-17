@@ -21,9 +21,16 @@ export class AuthService {
   }
 
   logout(): Observable<any> {
-    return this.http.post(`${this.apiUrl}/logout`, {}, {
-      withCredentials: true
-    });
+      // Očisti podatke o korisniku i tokenu iz localStorage/sessionStorage
+      sessionStorage.removeItem('role');
+      sessionStorage.removeItem('userId'); // Ako koristiš token, ukloni ga iz sessionStorage
+
+      // Očisti korisničke podatke i token u authService
+      this.userSubject.next(null);  // Ovaj observable bi trebalo da prati status korisnika
+
+      return this.http.post(`${this.apiUrl}/logout`, {}, {
+        withCredentials: true
+      });
   }
 
   setUser(user: UserDTO | null) {

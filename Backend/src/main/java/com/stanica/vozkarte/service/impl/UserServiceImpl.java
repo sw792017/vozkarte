@@ -69,7 +69,7 @@ public class UserServiceImpl implements UserService {
     public UserDTO updateUser(Long id, UserDTO userDTO) {
         User user = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Korisnik sa id " + id.toString() + " ne postoji"));
 
-        user.setEmail(userDTO.getEmail());
+        //user.setEmail(userDTO.getEmail());
         user.setPhone(userDTO.getPhone());
         user.setFirstName(userDTO.getFirstName());
         user.setLastName(userDTO.getLastName());

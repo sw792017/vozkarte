@@ -5,7 +5,6 @@ import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import static com.stanica.vozkarte.service.impl.AuthService.hashPassword;
 
 public class UserMapper {
 
@@ -37,11 +36,11 @@ public class UserMapper {
         );
     }
 
-    public static User registerUserDtoToUser(RegisterUserDTO user, String role){
+    public static User registerUserDtoToUser(RegisterUserDTO user, String role, String hashedPassword){
         return new User(
                 null,
                 user.getEmail(),
-                hashPassword(user.getPassword()),
+                hashedPassword,
                 role,
                 user.getFirstName(),
                 user.getLastName(),

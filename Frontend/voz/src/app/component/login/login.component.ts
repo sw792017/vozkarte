@@ -25,10 +25,19 @@ export class LoginComponent {
       next: user => {
         console.log('Korisnik:', user);
         this.authService.setUser(user);
+        this.router.navigate(['/']);
       },
       error: err => {
         console.error('Login error:', err);
+        this.errorMessage = 'Neispravni podaci za prijavu.';
       }
     });
+  }
+
+  
+  /////////////////////////////////////
+  autofillTestCredentials() {
+  this.email = 'peraperic2@example.com';
+  this.password = 'lozinka123';
   }
 }

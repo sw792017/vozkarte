@@ -11,7 +11,6 @@ public interface UserService {
     UserDTO getUserByEmail(String email);
 
     User findUserById(Long id);
-
     User findUserByEmail(String email);
 
     UserDTO updateUser(Long id, UserDTO userDTO);

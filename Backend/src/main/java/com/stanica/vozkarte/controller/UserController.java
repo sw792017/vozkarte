@@ -4,6 +4,7 @@ import com.stanica.vozkarte.dto.LoginDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
+import com.stanica.vozkarte.repository.UserRepository;
 import com.stanica.vozkarte.service.UserService;
 import com.stanica.vozkarte.service.impl.AuthService;
 import jakarta.servlet.http.Cookie;
@@ -19,17 +20,18 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.security.Principal;
 import java.util.*;
 
-import static com.stanica.vozkarte.service.impl.AuthService.passwordEncoder;
 
 @AllArgsConstructor
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
 
+    private final UserRepository userRepository;
     private UserService userService;
-
+/*     STARI LOGIN PREKO SESSION
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletRequest request) {
         try {
@@ -50,12 +52,13 @@ public class UserController {
         }
     }
 
-    @PostMapping("/logout")//verujem da ima na 2 logout-a. jedan je ovde a drugi u mislim auth nesto ili nzm
+    @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletRequest request) {
         request.getSession().invalidate(); // Briše sesiju
         SecurityContextHolder.clearContext(); // Briše autentifikaciju iz konteksta
         return ResponseEntity.ok("Uspješan logout");
     }
+*/
 
     @PostMapping("/register")
     public ResponseEntity<?> createUser(@RequestBody RegisterUserDTO userDTO) {
@@ -67,11 +70,34 @@ public class UserController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/registerAdmin")
     public ResponseEntity<?> createAdmin(@RequestBody RegisterUserDTO userDTO) {
         try{
             RegisterUserDTO savedUser = userService.createAdmin(userDTO);
             return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
+        }catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')") // Po želji, može i bez ovoga ako svi imaju pristup
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(Principal principal) {
+        try{
+            UserDTO userDTO = userService.getUserById(Long.parseLong(principal.getName()));
+            return ResponseEntity.ok(userDTO);
+        }catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PostMapping("/me")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<?> updateProfile(@RequestBody UserDTO updatedUser, Principal principal) {
+        try{
+            UserDTO userDTO = userService.getUserById(Long.parseLong(principal.getName()));
+            return ResponseEntity.ok(userService.updateUser(userDTO.getId(), userDTO));
         }catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }

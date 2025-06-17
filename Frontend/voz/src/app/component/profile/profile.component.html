@@ -1,0 +1,18 @@
+Profil
+
+<div *ngIf="user">
+  <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+
+  <form *ngIf="user" (ngSubmit)="onSubmit()" #form="ngForm">
+  <label>Ime: <input [(ngModel)]="user.firstName" name="firstName" required></label><br>
+  <label>Prezime: <input [(ngModel)]="user.lastName" name="lastName" required></label><br>
+  <label>Telefon: <input [(ngModel)]="user.phone" name="phone"></label><br>
+  <label>Datum rođenja: <input [(ngModel)]="user.dateOfBirth" name="dateOfBirth" type="date"></label><br>
+  
+  <button type="submit">Sačuvaj promene</button>
+</form>
+
+  <p>Email: {{ user.email }}</p>
+  <p>Uloga: {{ user.role }}</p>
+  <p>Mejl verifikovan: {{ user.verified ? 'Da' : 'Ne' }}</p>
+</div>

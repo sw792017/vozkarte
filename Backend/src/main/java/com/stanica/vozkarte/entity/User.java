@@ -24,7 +24,7 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    private String role; // npr. USER, ADMIN
+    private String role; // stavi da je enum
 
     private String firstName;
     private String lastName;

@@ -1,1 +1,17 @@
 <h1>Voz Pocetna</h1>
+
+
+<div>
+  <h1>Debug Sesija</h1>
+
+  <button (click)="debugSession()">Pogledaj podatke sesije</button>
+
+  <div *ngIf="sessionData">
+    <h2>Podaci iz sesije:</h2>
+    <pre>{{ sessionData | json }}</pre>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>
