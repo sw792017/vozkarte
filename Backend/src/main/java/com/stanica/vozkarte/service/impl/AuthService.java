@@ -1,9 +1,19 @@
 package com.stanica.vozkarte.service.impl;
 
+import com.stanica.vozkarte.dto.RegisterUserDTO;
+import com.stanica.vozkarte.entity.User;
+import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
+import com.stanica.vozkarte.mapper.UserMapper;
 import com.stanica.vozkarte.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Collection;
 
 @Service
 public class AuthService {
@@ -15,12 +25,8 @@ public class AuthService {
     public static String hashPassword(String password) {
         return passwordEncoder.encode(password);
     }
-<<<<<<< Updated upstream
-}
-=======
 
-
-    @Override
+    //@Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Korisnik nije pronađen"));
@@ -45,4 +51,3 @@ public class AuthService {
         return UserMapper.userToRegisterUserDto(savedUser);
     }
 }
->>>>>>> Stashed changes

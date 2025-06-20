@@ -4,11 +4,9 @@ import com.stanica.vozkarte.dto.LoginDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
-<<<<<<< Updated upstream
-=======
+
 import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
 import com.stanica.vozkarte.repository.UserRepository;
->>>>>>> Stashed changes
 import com.stanica.vozkarte.service.UserService;
 import com.stanica.vozkarte.service.impl.AuthService;
 import jakarta.servlet.http.Cookie;
@@ -36,15 +34,13 @@ import static com.stanica.vozkarte.service.impl.AuthService.passwordEncoder;
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
-<<<<<<< Updated upstream
 
-=======
     @Autowired
     private PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
->>>>>>> Stashed changes
-    private UserService userService;
 
+    private UserService userService;
+/*
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletRequest request) {
         try {
@@ -64,7 +60,7 @@ public class UserController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
-
+*/
     @PostMapping("/logout")//verujem da ima na 2 logout-a. jedan je ovde a drugi u mislim auth nesto ili nzm
     public ResponseEntity<?> logout(HttpServletRequest request) {
         request.getSession().invalidate(); // Briše sesiju

@@ -38,17 +38,12 @@ public class UserMapper {
         );
     }
 
-    public static User registerUserDtoToUser(RegisterUserDTO user, String role){
+    public static User registerUserDtoToUser(RegisterUserDTO user, String role, String hashedPassword){
         return new User(
                 null,
                 user.getEmail(),
-<<<<<<< Updated upstream
-                hashPassword(user.getPassword()),
-                role,
-=======
                 hashedPassword,
                 Role.valueOf(role),
->>>>>>> Stashed changes
                 user.getFirstName(),
                 user.getLastName(),
                 user.getDateOfBirth(),
