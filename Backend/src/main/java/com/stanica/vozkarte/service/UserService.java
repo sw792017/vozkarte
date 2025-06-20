@@ -1,8 +1,10 @@
 package com.stanica.vozkarte.service;
 
+import com.stanica.vozkarte.dto.LoginDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
+import org.springframework.http.ResponseEntity;
 
 public interface UserService {
     RegisterUserDTO createUser(RegisterUserDTO userDTO);
@@ -16,4 +18,6 @@ public interface UserService {
 
     UserDTO updateUser(Long id, UserDTO userDTO);
     UserDTO verifyUser(Long id);
-    }
+
+    String verify(LoginDTO user);
+}

@@ -2,6 +2,7 @@ package com.stanica.vozkarte.mapper;
 
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
+import com.stanica.vozkarte.entity.Role;
 import com.stanica.vozkarte.entity.User;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -14,7 +15,7 @@ public class UserMapper {
         return new UserDTO(
                 user.getId(),
                 user.getEmail(),
-                user.getRole(),
+                user.getRole().name(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getDateOfBirth(),
@@ -28,7 +29,7 @@ public class UserMapper {
                 user.getId(),
                 user.getEmail(),
                 null,
-                user.getRole(),
+                Role.valueOf(user.getRole()),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getDateOfBirth(),
@@ -41,8 +42,13 @@ public class UserMapper {
         return new User(
                 null,
                 user.getEmail(),
+<<<<<<< Updated upstream
                 hashPassword(user.getPassword()),
                 role,
+=======
+                hashedPassword,
+                Role.valueOf(role),
+>>>>>>> Stashed changes
                 user.getFirstName(),
                 user.getLastName(),
                 user.getDateOfBirth(),

@@ -4,16 +4,25 @@ import com.stanica.vozkarte.dto.LoginDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
+<<<<<<< Updated upstream
+=======
+import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
+import com.stanica.vozkarte.repository.UserRepository;
+>>>>>>> Stashed changes
 import com.stanica.vozkarte.service.UserService;
 import com.stanica.vozkarte.service.impl.AuthService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -27,7 +36,13 @@ import static com.stanica.vozkarte.service.impl.AuthService.passwordEncoder;
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
+<<<<<<< Updated upstream
 
+=======
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+>>>>>>> Stashed changes
     private UserService userService;
 
     @PostMapping("/login")
@@ -57,23 +72,43 @@ public class UserController {
         return ResponseEntity.ok("Uspješan logout");
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<?> createUser(@RequestBody RegisterUserDTO userDTO) {
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO, HttpServletRequest request) {
         try {
-            RegisterUserDTO savedUser = userService.createUser(userDTO);
-            return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
-        }catch (Exception e) {
+            User user = userService.findUserByEmail(loginDTO.getEmail());
+            if (passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
+                return new ResponseEntity<>(userService.verify(loginDTO), HttpStatus.OK);//vrati JWT token
+            } else {
+                return new ResponseEntity<>("Pogrešan email ili lozinka", HttpStatus.UNAUTHORIZED);
+            }
+        } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
 
+    @PostMapping("/register")
+    public ResponseEntity<?> createUser(@Valid @RequestBody RegisterUserDTO userDTO, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
+        }
+        try {
+            RegisterUserDTO savedUser = userService.createUser(userDTO);
+            return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
+        } catch (EmailAlreadyExistsException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
+    }
+
     @PostMapping("/registerAdmin")
-    public ResponseEntity<?> createAdmin(@RequestBody RegisterUserDTO userDTO) {
-        try{
+    public ResponseEntity<?> createAdmin(@Valid @RequestBody RegisterUserDTO userDTO, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
+        }
+        try {
             RegisterUserDTO savedUser = userService.createAdmin(userDTO);
             return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
-        }catch (Exception e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        } catch (EmailAlreadyExistsException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
     }
 

@@ -24,7 +24,13 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+<<<<<<< Updated upstream
     private String role; // npr. USER, ADMIN
+=======
+    @Enumerated(EnumType.STRING) // Čuva string vrednost enum-a u bazi
+    @Column(nullable = false)
+    private Role role;
+>>>>>>> Stashed changes
 
     private String firstName;
     private String lastName;
