@@ -1,6 +1,7 @@
 package com.stanica.vozkarte.controller;
 
 import com.stanica.vozkarte.dto.LoginDTO;
+import com.stanica.vozkarte.dto.LoginResponseDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
@@ -61,7 +62,7 @@ public class UserController {
         }
     }
 */
-    @PostMapping("/logout")//verujem da ima na 2 logout-a. jedan je ovde a drugi u mislim auth nesto ili nzm
+    @GetMapping("/logout")//verujem da ima na 2 logout-a. jedan je ovde a drugi u mislim auth nesto ili nzm
     public ResponseEntity<?> logout(HttpServletRequest request) {
         request.getSession().invalidate(); // Briše sesiju
         SecurityContextHolder.clearContext(); // Briše autentifikaciju iz konteksta
@@ -73,7 +74,14 @@ public class UserController {
         try {
             User user = userService.findUserByEmail(loginDTO.getEmail());
             if (passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
-                return new ResponseEntity<>(userService.verify(loginDTO, user.getRole()), HttpStatus.OK);//vrati JWT token
+                String jwt = userService.verify(loginDTO, user.getRole());
+
+                LoginResponseDTO responseDTO = new LoginResponseDTO();
+                responseDTO.setToken(jwt);
+                responseDTO.setIme(user.getFirstName());
+                responseDTO.setPrezime(user.getLastName());
+                responseDTO.setRole(user.getRole().name());
+                return new ResponseEntity<>(responseDTO, HttpStatus.OK);//vrati JWT token
             } else {
                 return new ResponseEntity<>("Pogrešan email ili lozinka", HttpStatus.UNAUTHORIZED);
             }
@@ -95,6 +103,7 @@ public class UserController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/registerAdmin")
     public ResponseEntity<?> createAdmin(@Valid @RequestBody RegisterUserDTO userDTO, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
@@ -128,9 +137,6 @@ public class UserController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
-
-
-
 
     @GetMapping("/debug-session")
     public ResponseEntity<?> debugSession(HttpSession session) {
