@@ -3,6 +3,7 @@ package com.stanica.vozkarte.service.impl;
 import com.stanica.vozkarte.dto.LoginDTO;
 import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
+import com.stanica.vozkarte.entity.Role;
 import com.stanica.vozkarte.entity.User;
 import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
 import com.stanica.vozkarte.exception.ResourceNotFoundException;
@@ -12,7 +13,6 @@ import com.stanica.vozkarte.security.JWTService;
 import com.stanica.vozkarte.service.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -114,11 +114,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public String verify(LoginDTO user) {
+    public String verify(LoginDTO user, Role role) {
         Authentication authentication =
                 authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
         if(authentication.isAuthenticated())
-            return jwtService.generateToken(user.getEmail());
+            return jwtService.generateToken(user.getEmail(), role);
         return "fail";
     }
 }

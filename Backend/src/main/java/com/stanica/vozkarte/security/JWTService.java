@@ -1,5 +1,6 @@
 package com.stanica.vozkarte.security;
 
+import com.stanica.vozkarte.entity.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -21,18 +22,30 @@ public class JWTService {
     @Value("${jwt.secret}")
     private String key;
 
-    public String generateToken(String username) {
-        Map<String, Object> claims = new HashMap<String, Object>();
+    @Value("${crypto.secret}")
+    public void setCryptoSecret(String cryptoSecret) {
+        CryptoUtil.setSecret(cryptoSecret);
+    }
 
-        return Jwts.builder()
-                .claims()
-                .add(claims)
-                .subject(username)
-                .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + jwtexpiration))
-                .and()
-                .signWith(getKey())
-                .compact();
+    public String generateToken(String username, Role role) {
+        Map<String, Object> claims = new HashMap<String, Object>();
+        claims.put("role", role);
+
+        try {
+            String encryptedEmail = CryptoUtil.encrypt(username);
+
+            return Jwts.builder()
+                    .claims()
+                    .add(claims)
+                    .subject(encryptedEmail)
+                    .issuedAt(new Date(System.currentTimeMillis()))
+                    .expiration(new Date(System.currentTimeMillis() + jwtexpiration))
+                    .and()
+                    .signWith(getKey())
+                    .compact();
+        }catch (Exception e) {
+            throw new RuntimeException("Email encryption failed", e);
+        }
     }
 
     private SecretKey getKey() {
@@ -41,7 +54,12 @@ public class JWTService {
     }
 
     public String extractUsername(String token) {
-        return extractClaim(token, Claims::getSubject);
+        String encryptedEmail = extractClaim(token, Claims::getSubject);
+        try {
+            return CryptoUtil.decrypt(encryptedEmail);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to decrypt email", e);
+        }
     }
 
     private <T> T extractClaim(String token, Function<Claims, T> claimResolver) {

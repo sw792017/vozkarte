@@ -73,7 +73,7 @@ public class UserController {
         try {
             User user = userService.findUserByEmail(loginDTO.getEmail());
             if (passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
-                return new ResponseEntity<>(userService.verify(loginDTO), HttpStatus.OK);//vrati JWT token
+                return new ResponseEntity<>(userService.verify(loginDTO, user.getRole()), HttpStatus.OK);//vrati JWT token
             } else {
                 return new ResponseEntity<>("Pogrešan email ili lozinka", HttpStatus.UNAUTHORIZED);
             }
