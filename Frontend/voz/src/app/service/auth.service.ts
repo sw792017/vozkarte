@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { LoginDTO } from '../model/login-dto';
 import { UserData } from '../model/userdata';
-import { tap } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -33,19 +33,29 @@ export class AuthService {
   }
 
 logout(): Observable<any> {
-    console.log("logout poziv");
-    const token = sessionStorage.getItem('token');  // Dohvataš token iz sessionStorage
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+      console.log("logout poziv");
 
-    return this.http.get(`${this.apiUrl}/logout`, { headers }).pipe(
-        tap(() => {
-            sessionStorage.removeItem('token');
-            sessionStorage.removeItem('userData');
-            this.userData = null;
-            console.log("Session obrisan nakon logout-a");
-        })
-    );
-}
+      const token = sessionStorage.getItem('token');  // Dohvataš token iz sessionStorage
+      const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+      return this.http.get(`${this.apiUrl}/logout`, { headers }).pipe(
+          tap((response: any) => {
+              console.log(response);  // Prikazuje JSON odgovor sa servera
+              sessionStorage.removeItem('token');
+              sessionStorage.removeItem('userData');
+              this.userData = null;
+              console.log("Session obrisan nakon logout-a");
+          }),
+          catchError((error) => {
+              console.error("Greška pri logout-u", error);
+              return throwError(error);
+          })
+      );
+  }
+
+  register(registerData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/register`, registerData);
+  }
 
   // Vraća korisničke podatke koji su sačuvani u aplikaciji
   getUserData() {

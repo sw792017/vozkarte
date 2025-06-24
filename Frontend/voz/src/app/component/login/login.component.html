@@ -14,5 +14,10 @@
     <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
 
     <button type="submit" [disabled]="form.invalid">Prijavi se</button>
+    <br />
+    <div style="margin-top: 50px;">
+      <button type="button" (click)="fillUserData()">Popuni korisnika</button><!--OBRISATI ZA FINAL RELEASE-->
+      <button type="button" (click)="fillAdminData()">Popuni admina</button><!--OBRISATI ZA FINAL RELEASE-->
+    </div>
   </form>
 </div>

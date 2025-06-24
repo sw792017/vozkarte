@@ -37,4 +37,16 @@ export class LoginComponent {
       }
     });
   }
+
+  // Funkcija za popunjavanje korisničkih podataka <!--OBRISATI ZA FINAL RELEASE-->
+  fillUserData(): void {
+    (document.getElementById('email') as HTMLInputElement).value = 'pera.peric@example.com';  // Korisnički email
+    (document.getElementById('password') as HTMLInputElement).value = 'lozinka123';        // Korisnička lozinka
+  }
+
+  // Funkcija za popunjavanje admin podataka <!--OBRISATI ZA FINAL RELEASE-->
+  fillAdminData(): void {
+    (document.getElementById('email') as HTMLInputElement).value = 'peraperic@example.com';     // Admin email
+    (document.getElementById('password') as HTMLInputElement).value = 'lozinka123';           // Admin lozinka
+  }
 }

@@ -2,6 +2,7 @@
   <ul style="display: flex; justify-content: space-between; width: 100%; list-style: none; padding: 0; margin: 5px;">
     <li *ngIf="!user" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
       <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
     </li>
     <li *ngIf="user" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
       <span style="margin-top: 5px; align-items: center;">{{ user.firstName }} {{ user.lastName }}</span>
