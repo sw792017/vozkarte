@@ -22,11 +22,17 @@ export class LoginComponent {
     };
 
     this.authService.login(loginData).subscribe({
-      next: user => {
-        console.log('Korisnik:', user);
-        this.authService.setUser(user);
+      next: response => {
+        // Sačuvaj podatke u aplikaciji, možeš dobiti podatke direktno iz response
+        console.log('Korisnik logovan:', response);
+
+        // Provera da li je login uspešan i preusmeravanje na početnu stranu
+        if (this.authService.getUserData()) {
+          this.router.navigate(['/']);  // Ili neka druga ruta
+        }
       },
       error: err => {
+        this.errorMessage = 'Pogrešan email ili lozinka';
         console.error('Login error:', err);
       }
     });

@@ -66,7 +66,9 @@ public class UserController {
     public ResponseEntity<?> logout(HttpServletRequest request) {
         request.getSession().invalidate(); // Briše sesiju
         SecurityContextHolder.clearContext(); // Briše autentifikaciju iz konteksta
-        return ResponseEntity.ok("Uspješan logout");
+        return ResponseEntity.ok().body(new HashMap<String, String>() {{
+            put("message", "Uspješan logout");
+        }});
     }
 
     @PostMapping("/login")
