@@ -1,0 +1,15 @@
+<div *ngIf="user">
+  <h2>Profil korisnika: {{ user.firstName }} {{ user.lastName }}</h2>
+  <p>ID: {{ user.id }}</p>
+  <p>Ime: {{ user.firstName }}</p>
+  <p>Prezime: {{ user.lastName }}</p>
+  <p>Email: {{ user.email }}</p>
+  <p>Uloga: {{ user.role }}</p>
+  <p>Telefon: {{ user.phone }}</p>
+  <p>Datum Rođenja: {{ user.dateOfBirth }}</p>
+  <p>Potvrdjen mejl: {{ user.verified ? 'Da' : 'Ne' }}</p>
+</div>
+
+<div *ngIf="!user">
+  <p>Podaci o korisniku se učitavaju...</p>
+</div>

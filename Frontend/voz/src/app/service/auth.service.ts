@@ -35,7 +35,7 @@ export class AuthService {
 logout(): Observable<any> {
       console.log("logout poziv");
 
-      const token = sessionStorage.getItem('token');  // Dohvataš token iz sessionStorage
+      const token = sessionStorage.getItem('token');  // Uzima jwt iz sessionStorage
       const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
       return this.http.get(`${this.apiUrl}/logout`, { headers }).pipe(
@@ -55,6 +55,12 @@ logout(): Observable<any> {
 
   register(registerData: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, registerData);
+  }
+
+  registerAdmin(registerData: any): Observable<any> {
+    const token = sessionStorage.getItem('token');  // Uzima jwt iz sessionStorage
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.post(`${this.apiUrl}/registerAdmin`, registerData, { headers });
   }
 
   // Vraća korisničke podatke koji su sačuvani u aplikaciji

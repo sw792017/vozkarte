@@ -7,6 +7,7 @@ import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.User;
 
 import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
+import com.stanica.vozkarte.mapper.UserMapper;
 import com.stanica.vozkarte.repository.UserRepository;
 import com.stanica.vozkarte.service.UserService;
 import com.stanica.vozkarte.service.impl.AuthService;
@@ -17,6 +18,9 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,6 +34,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.*;
 
 import static com.stanica.vozkarte.service.impl.AuthService.passwordEncoder;
+import static com.stanica.vozkarte.service.impl.UserServiceImpl.hideEmail;
 
 @AllArgsConstructor
 @RestController
@@ -120,6 +125,13 @@ public class UserController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/users")
+    public Page<User> getAllUsers(@RequestParam int page, @RequestParam int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return userRepository.findAll(pageable);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public ResponseEntity<?> getUser(@PathVariable("id") Long id) {
         try{
@@ -136,6 +148,31 @@ public class UserController {
             UserDTO userDTO = userService.verifyUser(id);
             return ResponseEntity.ok(userDTO);
         }catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @GetMapping("/getMe")
+    public ResponseEntity<?> getMe(HttpServletRequest request) {
+        try {
+            User user = userService.getMe(request);
+            user.setId(null);// ne saljemo korisniku
+            user.setEmail(hideEmail(user.getEmail()));// pokazujemo samo deo mejla
+            return ResponseEntity.ok(UserMapper.userToUserDto(user));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @PostMapping("/updateMe")
+    public ResponseEntity<?> updateUser(@Valid @RequestBody UserDTO userDTO,  HttpServletRequest request) {
+        try {
+            User user = userService.getMe(request);
+            UserDTO updatedUser = userService.updateUser(user.getId(), userDTO);  // Logika za ažuriranje
+            return ResponseEntity.ok(updatedUser);
+        } catch (Exception e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }

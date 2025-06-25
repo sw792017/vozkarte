@@ -1,11 +1,27 @@
 <nav>
   <ul style="display: flex; justify-content: space-between; width: 100%; list-style: none; padding: 0; margin: 5px;">
+    <!-- Za neulogovane korisnike (login, register) -->
     <li *ngIf="!user" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
-      <a routerLink="/login">Login</a>
       <a routerLink="/register">Register</a>
+      <a routerLink="/login">Login</a>
     </li>
-    <li *ngIf="user" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
-      <span style="margin-top: 5px; align-items: center;">{{ user.firstName }} {{ user.lastName }}</span>
+
+    <!-- Za ulogovane korisnike (korisnički podaci i logout) -->
+    <li *ngIf="user && user.role === 'ROLE_USER'" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+      <a routerLink="/profile" style="text-decoration: none; background-color: greenyellow;">
+        {{ user.firstName }} {{ user.lastName }} (User)
+      </a>
+      <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
+      <a href="#" (click)="onLogout()">Logout</a>
+    </li>
+
+    <!-- Za admin korisnike -->
+    <li *ngIf="user && user.role === 'ROLE_ADMIN'" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+      <a routerLink="/profile" style="text-decoration: none; background-color: greenyellow;">
+        {{ user.firstName }} {{ user.lastName }} (Admin)
+      </a>
+      <a routerLink="/admin-dash">Admin Dashboard</a>
+      <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
       <a href="#" (click)="onLogout()">Logout</a>
     </li>
   </ul>

@@ -1,0 +1,61 @@
+<div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</div>
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+  <div>
+    <label for="email">Email</label>
+    <input type="email" formControlName="email" id="email" required />
+    <div *ngIf="email.invalid && email.touched" class="error">
+      Email je obavezan i mora biti u validnom formatu.
+    </div>
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input type="password" formControlName="password" id="password" required />
+    <div *ngIf="password.invalid && password.touched" class="error">
+      Lozinka je obavezna i mora imati najmanje 6 karaktera.
+    </div>
+  </div>
+
+  <div>
+    <label for="firstName">First Name</label>
+    <input type="text" formControlName="firstName" id="firstName" required />
+    <div *ngIf="firstName.invalid && firstName.touched" class="error">
+      Ime je obavezno.
+    </div>
+  </div>
+
+  <div>
+    <label for="lastName">Last Name</label>
+    <input type="text" formControlName="lastName" id="lastName" required />
+    <div *ngIf="lastName.invalid && lastName.touched" class="error">
+      Prezime je obavezno.
+    </div>
+  </div>
+
+  <div>
+    <label for="dateOfBirth">Date of Birth</label>
+    <input type="date" formControlName="dateOfBirth" id="dateOfBirth" required />
+    <div *ngIf="dateOfBirth.invalid && dateOfBirth.touched" class="error">
+      Datum rođenja je obavezan.
+    </div>
+  </div>
+
+  <div>
+    <label for="phone">Phone</label>
+    <input type="tel" formControlName="phone" id="phone" required />
+    <div *ngIf="phone.invalid && phone.touched" class="error">
+      Telefon je obavezan.
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="registerForm.invalid">Register</button>
+  <button type="button" style="margin-left: 52%;" (click)="fillDummyData()">Popuni</button><!--OBRISATI ZA FINAL RELEASE-->
+
+</form>

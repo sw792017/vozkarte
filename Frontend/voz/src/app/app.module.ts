@@ -10,6 +10,11 @@ import { MenuComponent } from './component/menu/menu.component';
 import { LoginComponent } from './component/login/login.component';
 import { RegisterComponent } from './component/register/register.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AdminDashComponent } from './component/admin-dash/admin-dash.component';
+import { ProfileComponent } from './component/profile/profile.component';
+import { AddAdminComponent } from './component/add-admin/add-admin.component';
+import { UserListComponent } from './component/user-list/user-list.component';
+import { UserProfileComponent } from './component/user-profile/user-profile.component';
 
 @NgModule({
   declarations: [
@@ -17,7 +22,12 @@ import { ReactiveFormsModule } from '@angular/forms';
     HomeComponent,
     MenuComponent,
     LoginComponent,
-    RegisterComponent
+    RegisterComponent,
+    AdminDashComponent,
+    ProfileComponent,
+    AddAdminComponent,
+    UserListComponent,
+    UserProfileComponent
   ],
   imports: [
     BrowserModule,

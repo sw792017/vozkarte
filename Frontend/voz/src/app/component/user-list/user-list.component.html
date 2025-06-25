@@ -1,0 +1,37 @@
+<div class="user-list">
+  <h2>Lista korisnika</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ime</th>
+        <th>Prezime</th>
+        <th>Email</th>
+        <th>Uloga</th>
+        <th>Pogledaj</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <!-- Dugme koje vodi do profila korisnika -->
+          <button (click)="viewUserProfile(user.id)">Pogledaj Profil</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Paginacija -->
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">Prethodna</button>
+    <span>Strana {{ currentPage + 1 }} od {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Sledeća</button>
+  </div>
+
+  <div class="total-info">
+    <p>Ukupan broj korisnika: {{ totalUsers }}</p>
+  </div>
+</div>

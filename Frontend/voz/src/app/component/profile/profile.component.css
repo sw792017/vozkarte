@@ -1,0 +1,109 @@
+h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Poruke o uspehu i grešci */
+.alert {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+/* Osnovni stilovi za formu */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  margin-top: 20px;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Prikaz podataka kada nije u edit modu */
+div p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+div p span {
+  font-weight: bold;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* Stilovi za prebacivanje između modova (edit i prikaz) */
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Dodavanje razmaka između delova forme i podataka */
+form {
+  margin-bottom: 20px;
+}
+
+div {
+  margin-top: 20px;
+  
+}
+
+/* Margin za dugme "Edit"/"Cancel" */
+button {
+  margin-top: 10px;
+  padding: 12px 0;
+  width: 100px;
+}

@@ -1,0 +1,34 @@
+<div *ngIf="user">
+  <h2>Profil korisnika: {{ user.firstName }} {{ user.lastName }}</h2>
+  <p>Email: {{ user.email }}</p>
+  <!-- Prikazivanje podatka, a samo promena onih koji se mogu menjati -->
+  <form *ngIf="isEditMode" (ngSubmit)="onSubmit()">
+    <label for="firstName">Ime:</label>
+    <input id="firstName" [(ngModel)]="user.firstName" name="firstName" required />
+    <label for="lastName">Prezime:</label>
+    <input id="lastName" [(ngModel)]="user.lastName" name="lastName" required />
+    <label for="phone">Phone:</label>
+    <input id="phone" [(ngModel)]="user.phone" name="phone" />
+
+    <button type="submit">Sacuvaj</button>
+  </form>
+
+  <!-- Ako nije u edit modu, prikazivanje samo podataka -->
+  <div *ngIf="!isEditMode">
+    <p>Ime: {{ user.firstName }}</p>
+    <p>Prezime: {{ user.lastName }}</p>
+    <p>Phone: {{ user.phone }}</p>
+  </div>
+  <p>Datum Rođenja: {{ user.dateOfBirth }}</p>
+  <p>Role: {{ user.role }}</p>
+
+  <button (click)="toggleEditMode()">
+    {{ isEditMode ? 'Cancel' : 'Edit' }}
+  </button>
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+</div>

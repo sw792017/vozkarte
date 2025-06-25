@@ -5,6 +5,7 @@ import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.Role;
 import com.stanica.vozkarte.entity.User;
+import jakarta.servlet.http.HttpServletRequest;
 
 public interface UserService {
     RegisterUserDTO createUser(RegisterUserDTO userDTO);
@@ -20,4 +21,6 @@ public interface UserService {
     UserDTO verifyUser(Long id);
 
     String verify(LoginDTO user, Role role);
+
+    User getMe(HttpServletRequest request);
 }

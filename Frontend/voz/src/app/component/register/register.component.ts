@@ -55,7 +55,7 @@ export class RegisterComponent implements OnInit {
     return this.registerForm.get('phone');
   }
 
-  // Funkcija za popunjavanje forme sa nasumičnim podacima
+  // Funkcija za popunjavanje forme sa nasumičnim podacima <!--OBRISATI ZA FINAL RELEASE-->
   fillDummyData() {
       const firstName = "Marko";
       const lastName = "Savic";

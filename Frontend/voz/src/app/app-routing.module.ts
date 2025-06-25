@@ -3,11 +3,21 @@ import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './component/home/home.component';
 import { LoginComponent } from './component/login/login.component';
 import { RegisterComponent } from './component/register/register.component';
+import { AdminDashComponent } from './component/admin-dash/admin-dash.component';
+import { ProfileComponent } from './component/profile/profile.component';
+import { AddAdminComponent } from './component/add-admin/add-admin.component';
+import { UserListComponent } from './component/user-list/user-list.component';
+import { UserProfileComponent } from './component/user-profile/user-profile.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
+  { path: 'admin-dash', component:AdminDashComponent },
+  { path: 'profile', component:ProfileComponent },
+  { path: 'user-list', component:UserListComponent },
+  { path: 'dodaj-admin', component:AddAdminComponent },
+  { path: 'user-profile/:id', component: UserProfileComponent },
 ];
 
 @NgModule({
