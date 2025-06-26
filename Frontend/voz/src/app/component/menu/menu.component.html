@@ -3,6 +3,7 @@
     <!-- Za neulogovane korisnike (login, register) -->
     <li *ngIf="!user" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
       <a routerLink="/register">Register</a>
+      <a routerLink="/">Kupovina karte</a>
       <a routerLink="/login">Login</a>
     </li>
 
@@ -11,6 +12,7 @@
       <a routerLink="/profile" style="text-decoration: none; background-color: greenyellow;">
         {{ user.firstName }} {{ user.lastName }} (User)
       </a>
+      <a routerLink="/">Kupovina karte</a>
       <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
       <a href="#" (click)="onLogout()">Logout</a>
     </li>
@@ -20,6 +22,7 @@
       <a routerLink="/profile" style="text-decoration: none; background-color: greenyellow;">
         {{ user.firstName }} {{ user.lastName }} (Admin)
       </a>
+      <a routerLink="/">Kupovina karte</a>
       <a routerLink="/admin-dash">Admin Dashboard</a>
       <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
       <a href="#" (click)="onLogout()">Logout</a>

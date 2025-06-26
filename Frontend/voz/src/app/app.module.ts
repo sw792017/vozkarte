@@ -15,6 +15,7 @@ import { ProfileComponent } from './component/profile/profile.component';
 import { AddAdminComponent } from './component/add-admin/add-admin.component';
 import { UserListComponent } from './component/user-list/user-list.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
+import { PaymentComponent } from './component/payment/payment.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { UserProfileComponent } from './component/user-profile/user-profile.comp
     ProfileComponent,
     AddAdminComponent,
     UserListComponent,
-    UserProfileComponent
+    UserProfileComponent,
+    PaymentComponent
   ],
   imports: [
     BrowserModule,
