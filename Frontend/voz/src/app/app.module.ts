@@ -16,6 +16,8 @@ import { AddAdminComponent } from './component/add-admin/add-admin.component';
 import { UserListComponent } from './component/user-list/user-list.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
 import { PaymentComponent } from './component/payment/payment.component';
+import { SuccessComponent } from './component/success/success.component';
+import { CancelComponent } from './component/cancel/cancel.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +31,9 @@ import { PaymentComponent } from './component/payment/payment.component';
     AddAdminComponent,
     UserListComponent,
     UserProfileComponent,
-    PaymentComponent
+    PaymentComponent,
+    SuccessComponent,
+    CancelComponent
   ],
   imports: [
     BrowserModule,

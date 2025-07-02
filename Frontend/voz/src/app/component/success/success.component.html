@@ -1,0 +1,9 @@
+<div *ngIf="loading">Učitavanje detalja plaćanja...</div>
+
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="!loading && !error">
+  <h2>Uspešna kupovina 🎉</h2>
+  <p>Proizvod: {{ productName }}</p>
+  <p>Iznos: {{ amount }} {{ currency }}</p>
+</div>

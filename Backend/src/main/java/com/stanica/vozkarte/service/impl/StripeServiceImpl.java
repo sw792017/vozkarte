@@ -4,10 +4,15 @@ import com.stanica.vozkarte.dto.ProductRequestDTO;
 import com.stanica.vozkarte.dto.StripeResponse;
 import com.stripe.Stripe;
 import com.stripe.exception.StripeException;
+import com.stripe.model.LineItem;
+import com.stripe.model.LineItemCollection;
 import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class StripeServiceImpl {
@@ -64,4 +69,22 @@ public class StripeServiceImpl {
                 .sessionUrl(session.getUrl())
                 .build();
     }
+
+    public Map<String, Object> getSessionDetails(String sessionId) throws StripeException {
+        Stripe.apiKey=secretKey;
+
+        Session session = Session.retrieve(sessionId);
+        LineItemCollection lineItems = session.listLineItems();
+
+        // Pretpostavimo da je samo jedan proizvod u listi
+        LineItem item = lineItems.getData().get(0);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("amount_total", session.getAmountTotal());
+        response.put("currency", session.getCurrency());
+        response.put("name", item.getDescription());
+
+        return response;
+    }
+
 }

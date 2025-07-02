@@ -1,2 +1,120 @@
-<h1>Voz Pocetna</h1>
+<div class="sv-form-body">
+    <form id="fvoz" name="fvoz" class="form-horizontal" autocomplete="off">
+        <fieldset>
+            <!-- Izbor smera -->
+            <div class="col-md-10 row" style="margin:25px 0;padding-left:0;">
+                <label class="radio-inline" for="jedanSmer">
+                    <input type="radio" name="smer" id="jedanSmer" value="1" checked="checked">
+                    Jedan smer
+                </label>
+                <label class="radio-inline" for="povratna">
+                    <input type="radio" name="smer" id="povratna" value="2">
+                    Povratno putovanje
+                </label>
+            </div>
 
+            <!-- Stanica OD -->
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="control-label" for="stanicaod">Stanica OD</label>
+                    <select id="stanicaod" ng-model="stanicaod" class="form-control">
+                        <option value="">Izaberite stanicu</option>
+                        <option value="Subotica">Subotica</option>
+                        <option value="Novi Sad">Novi Sad</option>
+                        <option value="Beograd">Beograd</option>
+                        <option value="Niš">Niš</option>
+                    </select>
+                </div>
+
+                <!-- Stanica DO -->
+                <div class="col-md-6">
+                    <label class="control-label" for="stanicado">Stanica DO</label>
+                    <select id="stanicado" ng-model="stanicado" class="form-control">
+                        <option value="">Izaberite stanicu</option>
+                        <option value="Subotica">Subotica</option>
+                        <option value="Novi Sad">Novi Sad</option>
+                        <option value="Beograd">Beograd</option>
+                        <option value="Niš">Niš</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Datum putovanja i razred -->
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="control-label" for="datumput">Datum putovanja</label>
+                    <input type="date" id="datumput" ng-model="dt" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label" for="razred">Razred</label>
+                    <select name="razred" ng-model="razred" class="form-control">
+                        <option value="1">1. razred</option>
+                        <option value="2" selected="selected">2. razred</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Broj putnika -->
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="col-md-6 control-label" for="brput">Broj Putnika</label>
+                    <div class="col-md-2">
+                        <input id="brput" value="1" name="brput" type="number" min="1" max="5" class="form-control" ng-pattern="/^[0-5]$/">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dugme za pretragu -->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:15px;">
+                    <div id="btntrazi" class="btn btn-sv pull-right" ng-disabled="(stanicaod=='' || stanicado=='')">
+                        TRAŽI
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+<div class="karta-list">
+  <h2>Lista karata</h2>
+  <table class="table">
+  <thead>
+    <tr>
+      <th>Broj voza</th>
+      <th>Datum i vreme polaska</th>
+      <th>Datum i vreme dolaska</th>
+      <th>Putuje</th>
+      <th>Cena</th>
+      <th>Slobodna mesta Razred 2</th>
+      <th>Slobodna mesta Razred 1</th>
+      <th>Akcija</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let karta of karte">
+      <td>{{ karta.broj_voza }}</td>
+      <td>{{ karta.datum_polaska }}</td>
+      <td>{{ karta.datum_dolaska }}</td>
+      <td>{{ karta.putuje }}</td>
+      <td>{{ karta.cena }}.00 RSD</td>
+      <td>{{ karta.slobodna_mesta_2 }}</td>
+      <td>{{ karta.slobodna_mesta_1 }}</td>
+      <td>
+        <button class="btn btn-primary" (click)="checkout(karta)">Kupite kartu</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  <!-- Paginacija -->
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">Prethodna</button>
+    <span>Strana {{ currentPage + 1 }} od {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Sledeća</button>
+  </div>
+
+  <div class="total-info">
+    <p>Ukupan broj karata: {{ totalKarte }}</p>
+  </div>
+</div>

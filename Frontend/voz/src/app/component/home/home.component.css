@@ -1,0 +1,906 @@
+
+body, html {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: normal;
+    font-size: 11pt;
+}
+body {
+    padding-top: 100px;
+}
+
+body.index {
+    padding-top: 100px;
+}
+
+.full {
+    /* staviti ovu klasu na body element tamo gde zelimo da bude full*/
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+      
+}
+ 
+.full-move {
+    /* staviti ovu klasu na body element tamo gde zelimo da bude full*/
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+.full-white {
+    padding: 10px;
+    background: #ffffff;
+}
+
+.ili {
+    color: #ffffff;
+    text-align: center;
+    background: rgba(20, 20, 20, 0.5);
+    width: 77px;
+    height: 77px;
+    border-radius: 100%;
+    padding: 18px;
+    margin: 100px auto 0 auto;
+    font-size: 2em;
+}
+.label{
+    border-radius:0px;
+}
+.btn{
+    border-radius:10px;
+}
+.btn-sv {
+    color: #ffffff;
+    background-color: #ed1c24;
+    border-color: #ed1c24;
+}
+
+.btn-sv:hover, .btn-sv:focus, .btn-sv:active, .btn-sv.active, .open .dropdown-toggle.btn-sv {
+    color: #ffffff;
+    background-color: #B00E0E;
+    border-color: #CC0000;
+}
+
+.btn-sv:active, .btn-sv.active, .open .dropdown-toggle.btn-sv {
+    background-image: none;
+}
+
+.btn-sv.disabled, .btn-sv[disabled], fieldset[disabled] .btn-sv, .btn-sv.disabled:hover, .btn-sv[disabled]:hover, fieldset[disabled] .btn-sv:hover, .btn-sv.disabled:focus, .btn-sv[disabled]:focus, fieldset[disabled] .btn-sv:focus, .btn-sv.disabled:active, .btn-sv[disabled]:active, fieldset[disabled] .btn-sv:active, .btn-sv.disabled.active, .btn-sv[disabled].active, fieldset[disabled] .btn-sv.active {
+    background-color: #CC1111;
+    border-color: #CC0000;
+}
+
+.btn-sv .badge {
+    color: #CC1111;
+    background-color: #ffffff;
+}
+.btn-sv {
+    padding: 6px 50px;
+    font-size: 18px;
+    border-radius: 10px;
+}
+.btn-izaberi {
+       
+    padding: 6px 10px;
+    font-size: 16px;
+    border-radius: 1px;
+}
+.btn-izaberip {
+    padding: 3px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+    text-transform: lowercase;
+}
+.btn-izabrano {
+    background-color: #0e880c;
+    padding: 6px 10px;
+    font-size: 10px;
+    border-radius: 10px;
+    border-color: #0e880c;
+    color: #ffffff;
+}
+.btn-nemavoz{
+    background-color: #adadad;
+    color: #fff;
+    font-size: 11px;
+    cursor:not-allowed;
+}
+.slobmesta{
+    display: block;
+    padding: 8px 0 0 0;
+    color: #000000;
+}
+.voz-detalji{
+    margin-left:12px;
+}
+.detalji-naziv{
+    width:60% !important;
+    
+}
+.detalji-vreme{
+    text-align:center;
+}
+.putnik{
+    border-bottom: 1px solid #cccccc;
+    padding: 20px 2px;
+    margin: 0px 12px;
+}
+.putnik .input-group,.putnik select{
+    /*margin:17px 1px 17px 1px;*/
+    margin: 3px 1px 13px 1px;
+}
+.putnik-podaci .ime-control ,.form-inline select{
+    margin: 3px 1px 13px 1px;
+        padding-left: 8px;
+    padding-right: 8px;
+}
+.putnik input, .putnik select{
+    border-radius:1px;
+}
+.putnik-broj{
+        font-size: 65px;
+    color: #B7ABBC;
+    /* text-align: center; */
+    font-family: 'Roboto';
+    padding: 0px;
+}
+.putnik-broj-mali {
+    font-size: 50px;
+    color: #B7ABBC;
+     text-align: center; 
+    font-family: 'Roboto';
+    padding:0px;
+    margin: -10px;
+}
+.putnik .cena{
+    text-align:center;
+}
+.putnik .cena p,.cena-ukupno p{
+    font-size:25px;
+    padding:10px;
+}
+.ukupna-cena-kup{
+    border-bottom: 2px solid #dddddd;
+    padding: 10px;
+    margin-bottom: 35px;
+}
+/* tekst stilovi */
+
+.naslov {
+    text-transform: uppercase;
+}
+
+.naslov-highlight {
+    text-transform: uppercase;
+    color: #cc1111;
+}
+
+.naslov a {
+    color: #cc1111;
+    text-decoration: none;
+}
+
+.naslov a:hover, .naslov a:focus {
+    color: #333333;
+    text-decoration: none;
+}
+
+.naslov a:visited {
+    color: #cc5555;
+    text-decoration: none;
+}
+
+.big-naslov {
+    font-size: 3em;
+    font-weight: 900;
+    color: #333333;
+}
+
+
+/* FORMA za login i register, moze i za pretragu videcemo*/
+
+.sv-form {
+    background-color: rgba(255,255,255, 1);
+    color: #000000;
+    padding: 0px;
+    border-radius: 1px;
+}
+
+.sv-form-header {
+    padding: 5px 30px;
+    border-bottom: 2px solid #999999;
+    font-weight:bold;
+    text-transform:uppercase;
+}
+
+.sv-form-body {
+    padding: 20px;
+}
+
+.sv-form-body .tekst {
+    margin: 10px 10px 20px 10px;
+}
+
+.label-light {
+    color: #333333;
+}
+.flogin input,.flogin select{
+    border-radius:1px;
+}
+
+/*----------------------------------------------------------------------*/
+
+
+/*   NAVBAR for eticketing */
+
+.navbar-sv {
+    background-color: #333333
+}
+
+.navbar-sv .navbar-nav>.active>a:hover, .navbar-sv .navbar-nav>li>a:hover, .navbar-sv .navbar-nav>li>a:focus {
+    background-color: #555555
+}
+
+.navbar-sv .navbar-nav>.active>a, .navbar-sv .navbar-nav>.open>a, .navbar-sv .navbar-nav>.open>a, .navbar-sv .navbar-nav>.open>a:hover, .navbar-sv .navbar-nav>.open>a, .navbar-sv .navbar-nav>.open>a:hover, .navbar-sv .navbar-nav>.open>a:focus {
+    background-color: #555555
+}
+
+.dropdown-menu {
+    background-color: #333333
+}
+
+.dropdown-menu>li>a:hover, .dropdown-menu>li>a:focus {
+    background-color: #555555
+}
+
+.navbar-sv {
+    background-image: none;
+}
+
+.dropdown-menu>li>a:hover, .dropdown-menu>li>a:focus {
+    background-image: none;
+}
+
+.navbar-sv {
+    border-color: #080808
+}
+
+.navbar-sv .navbar-brand {
+    color: #DDDDDD
+}
+
+.navbar-sv .navbar-brand:hover {
+    color: #FFFFFF
+}
+
+.navbar-sv .navbar-nav>li>a {
+    color: #DDDDDD
+}
+
+.navbar-sv .navbar-nav>li>a:hover, .navbar-sv .navbar-nav>li>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv .navbar-nav>.active>a, .navbar-sv .navbar-nav>.open>a, .navbar-sv .navbar-nav>.open>a:hover, .navbar-sv .navbar-nav>.open>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv .navbar-nav>.active>a:hover, .navbar-sv .navbar-nav>.active>a:focus {
+    color: #FFFFFF
+}
+
+.dropdown-menu>li>a {
+    color: #CCCCCC
+}
+
+.dropdown-menu>li>a:hover, .dropdown-menu>li>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv .navbar-nav>.dropdown>a .caret {
+    border-top-color: #999999
+}
+
+.navbar-sv .navbar-nav>.dropdown>a:hover .caret {
+    border-top-color: #FFFFFF
+}
+
+.navbar-sv .navbar-nav>.dropdown>a .caret {
+    border-bottom-color: #999999
+}
+
+.navbar-sv .navbar-nav>.dropdown>a:hover .caret {
+    border-bottom-color: #FFFFFF
+}
+
+
+/* NAVBAR eticketing crveni */
+
+.index .navbar-sv-red {
+    background-color: #CC1111;
+    top: 50px;
+}
+
+.navbar-sv-red {
+    background-color: #0869b6;
+}
+
+    .navbar-sv-red .navbar-nav > .active > a:hover, .navbar-sv-red .navbar-nav > li > a:hover, .navbar-sv-red .navbar-nav > li > a:focus {
+        background-color: #ed1c24
+    }
+
+    .navbar-sv-red .navbar-nav > .active > a, .navbar-sv-red .navbar-nav > .open > a, .navbar-sv-red .navbar-nav > .open > a, .navbar-sv-red .navbar-nav > .open > a:hover, .navbar-sv-red .navbar-nav > .open > a, .navbar-sv-red .navbar-nav > .open > a:hover, .navbar-sv-red .navbar-nav > .open > a:focus {
+        background-color: #ed1c24
+    }
+
+.dropdown-menu {
+    background-color: #FFFFFF;
+    border-radius:1px;
+}
+
+    .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
+        background-color: #ed1c24
+    }
+
+.navbar-sv-red {
+    background-image: none;
+}
+
+.dropdown-menu>li>a:hover, .dropdown-menu>li>a:focus {
+    background-image: none;
+}
+
+.navbar-sv-red {
+    border-color: #0869b6;
+    border:none;
+}
+
+    .navbar-sv-red .navbar-brand {
+        color: #FFFFFF; padding: 5px 15px;
+    }
+
+.navbar-sv-red .navbar-brand:hover {
+    color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>li>a {
+    color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>li>a:hover, .navbar-sv-red .navbar-nav>li>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>.active>a, .navbar-sv-red .navbar-nav>.open>a, .navbar-sv-red .navbar-nav>.open>a:hover, .navbar-sv-red .navbar-nav>.open>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>.active>a:hover, .navbar-sv-red .navbar-nav>.active>a:focus {
+    color: #FFFFFF
+}
+
+.dropdown-menu>li>a {
+    color: #333333;
+}
+
+.dropdown-menu>li>a:hover, .dropdown-menu>li>a:focus {
+    color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>.dropdown>a .caret {
+    border-top-color: #DDDDDD
+}
+
+.navbar-sv-red .navbar-nav>.dropdown>a:hover .caret {
+    border-top-color: #FFFFFF
+}
+
+.navbar-sv-red .navbar-nav>.dropdown>a .caret {
+    border-bottom-color: #DDDDDD
+}
+
+.navbar-sv-red .navbar-nav>.dropdown>a:hover .caret {
+    border-bottom-color: #FFFFFF
+}
+
+.navbar-sv-red {
+    min-height: 50px;
+}
+
+[uib-typeahead-popup].dropdown-menu {
+   margin-top:-2px;
+    width: 66%;
+    max-height: 150px;
+   overflow-y: auto;
+}
+
+.navbar-sv-red .navbar-nav > li > a {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    line-height: 65px;
+}
+.voz{
+    /*margin-top:50px;*/
+}
+.sv-voz {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    padding: 10px;
+    margin-top: 7px;
+    margin-bottom: 5px;
+}
+.sv-voz:hover {
+    background: #faf5f5;
+    border: 1px solid #cc1111;
+}
+.sv-voz-part1 {
+    padding: 22px 10px 18px 10px;
+    text-align: center;
+}
+
+.sv-voz-part3 {
+    padding: 20px 10px 10px 10px;
+    text-align: center;
+}
+.home-cena{
+    font-size: 18px;
+    margin: 3px 0px 20px 0;
+    color: #cc1111;
+    font-weight: bold;
+}
+.sv-voz-part2 .material-icons {
+    font-size: 20px;
+    color: #999999;
+}
+
+.sv-voz-part2 {
+    border-left: 1px dashed #cfcfcf;
+    border-right: 1px dashed #cfcfcf;
+}
+
+.sv-voz-p2 {
+    float: left;
+    margin: 0px 0 0 0;
+    padding: 10px 0 0 0;
+    text-align: center;
+    line-height: 160%;
+}
+
+.sv-voz-p22 {
+    padding-top: 22px;
+}
+
+.sv-voz-p2 img {
+    margin: 0px 1px;
+}
+
+/* POVRATNI VOZOVI */
+
+.sv-vozp {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    padding: 7px;
+    margin-top: 7px;
+    margin-bottom: 5px;
+}
+.sv-vozp:hover {
+    background: #faf5f5;
+    border: 1px solid #cc1111;
+}
+.sv-vozp-part1 {
+    padding: 10px 2px 13px 1px;
+    text-align: center;
+}
+
+.sv-vozp-part3 {
+    padding: 15px 6px;
+    text-align: center;
+}
+.home-cenap{
+    font-size: 16px;
+    margin: 3px 0px 13px 0;
+    color: #cc1111;
+    font-weight: bold;
+}
+.sv-vozp-part2 .material-icons {
+    font-size: 20px;
+    color: #999999;
+}
+
+.sv-vozp-part2 {
+    border-left: 1px dashed #cfcfcf;
+    border-right: 1px dashed #cfcfcf;
+}
+
+.sv-vozp-p2 {
+    float: left;
+    margin: 0px 0 0 0;
+    padding: 5px 0 0 0;
+    text-align: center;
+    line-height: 160%;
+}
+
+.sv-vozp-p22 {
+    padding-top: 22px;
+}
+
+.sv-vozp-p2 img {
+    margin: 0px 1px;
+}
+
+
+/* NOVI PREGLED VOZOVA */
+.voz-pregled label {
+   width:120px;
+   display:inline-block;
+}
+.steps {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: -20px;
+    margin-top: 10px;
+    margin-left:20px;
+}
+.steps li {
+  display: inline-block;
+  margin-bottom: 3px;
+  width:17%;
+  margin-right:3px;
+   margin-left:3px;
+}
+.steps li:last-of-type{
+    width:23%;
+}
+    .steps li a, .steps li p {
+        background: #0869b6;
+        padding: 8px 10px;
+        color: #3488cb;
+        display: block;
+        font-size: 12px;
+        font-weight: bold;
+        position: relative;
+        text-indent: 12px;
+        border-radius: 10px;
+    }
+.steps li a:hover, .steps li p:hover {
+  text-decoration: none;
+}
+.steps li:first-of-type{
+   
+}
+.steps li:first-of-type p:before ,.steps li:last-of-type p:after{
+  border-bottom: none;
+  border-top: none;
+  
+
+}
+.reset-polja {
+    border-radius: 5px;
+    font-weight: 400;
+    padding: 5px 14px;
+}
+/*.steps li a:before, .steps li p:before {
+  border-bottom: 20px solid transparent;
+  border-left: 10px solid #fff;
+  border-top: 20px solid transparent;
+  content: "";
+  height: 0;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  margin-top: -20px;
+}
+.steps li a:after, .steps li p:after {
+  border-bottom: 24px solid transparent;
+    border-left: 11px solid #cc4444;
+    border-top: 24px solid transparent;
+    content: "";
+    height: 0;
+    position: absolute;
+   
+    left: 100%;
+    top: 50%;
+    width: 0;
+    margin-top: -24px;
+    z-index: 1;
+}
+    */
+.steps li.active a, .steps li.active p {
+  background: #0869b6;
+  color: #fff;
+}
+/*.steps li.active a:after, .steps li.active p:after {
+  border-left: 12px solid #cc1111;
+}*/
+.steps li.undone a, .steps li.undone p {
+  background: #eee;
+  color: #333;
+}
+/*.steps li.undone a:after, .steps li.undone p:after {
+  border-left: 12px solid #eee;
+}*/
+.steps li.undone p {
+  color: #aaa;
+}
+
+table tr td small {
+    color: #cc1111;
+    cursor: pointer;
+}
+
+.footer {
+       text-align: center;
+    padding: 30px 0 30px 0;
+    background: #ffffff;
+    /*margin-top: 25px;*/
+
+}
+.footer a{
+    display:inline-block;
+}
+footer img {
+    height: 45px !important;
+    display: inline-block !important;
+    margin: 1px 3px;
+}
+.navbar-toggle {
+    margin-right: 0;
+    border: 1px solid #ffffff;
+    border-radius: 2px;
+}
+.navbar-toggle .icon-bar {
+    
+    background: #ffffff;
+}
+.checkbox-inline+.checkbox-inline, .radio-inline+.radio-inline {
+    margin-left: 0;
+    margin-right: 10px;
+}
+.radio-inline, .checkbox-inline {
+    margin-right: 15px;
+}
+.uib-datepicker-popup.dropdown-menu {
+    margin: 0 0 0 -20px;
+}
+.undone .numberCircle {
+    background: #eeeeee;
+    border: 1px solid #d9cfcf;
+    color: #aaaaaa;
+    padding: 1px 5px;
+}
+.done .numberCircle {
+    background: #0869b6;
+    border: 1px solid #2784cb;
+    color: #2788cb;
+}
+.active .numberCircle {
+    background: #0869b6;
+    border: 1px solid #2f83c5;
+    color: #ffffff;
+}
+.error{
+    color:#cc1111;
+    padding:2px;
+}
+.in-addon-provera{
+cursor:pointer;
+}
+@media (min-width: 250px) and (max-width: 450px) {
+    .steps  {
+  display:none;
+}
+    .navbar-sv-red .navbar-brand img{
+    max-width: 165px;
+    }
+    #btntrazi{
+               margin-top: 20px;
+    float: none !important;
+    width: 250px;
+    margin-left: 19px;
+    }
+    .putnik-broj {
+    font-size: 30px;
+    text-align: center;
+}
+    .btn-sv {
+    padding: 6px 10px;
+    font-size:13px;
+    
+}
+    .detalji-naziv {
+    width: 50% !important;
+    font-size: 12px;
+}
+    .detalji-vreme{
+        font-size:12px;
+    }
+    .table td p{
+        margin-bottom:3px;
+    }
+}
+
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:200);
+  @import url(https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css);
+  .userProfile {
+    font-family: 'Open Sans', Arial, sans-serif;
+    position: relative;
+    display: flex;
+    justify-content:flex-start;
+    align-items:center;
+    flex-wrap:wrap;
+    margin: 5px 8px 20px 8px;
+    min-width: 230px;
+    width: 100%;
+    color: #000;
+    text-align: left;
+    font-size: 16px;
+    background: #fff;
+    border-radius: 5px;
+  }
+
+  .userProfile *,
+  .userProfile:before,
+  .userProfile:after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-transition: all 0.4s ease;
+    transition: all 0.4s ease;
+  }
+
+    .userProfile .kaoslika {
+        max-width: 64px;
+        margin-top: 0px;
+        margin-bottom: 15px;
+        backface-visibility: hidden;
+        vertical-align: top;
+        border-radius: 50px;
+        background: #dddddd;
+        text-align: center;
+        padding: 0;
+        font-size: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        line-height: 1;
+        width: 64px;
+        height: 64px;
+    }
+
+  .userProfile .figcaption {
+    position: relative;
+    padding: 0px;
+    display: inline-block;
+    margin-left:15px;
+    margin-top: 3px;
+  }
+
+  .userProfile h3 {
+    margin: 2px 0 20px 0;
+    font-size: 1.1em;
+    font-weight: normal;
+  }
+
+  .userProfile .icons {
+    font-size: 1.6rem;
+  }
+
+  .userProfile .icons a {
+    color: #ccc;
+  }
+
+  .userProfile .icons a:hover {
+    color: #2980b9;
+  }
+  .userorder{
+      border: 1px solid #eeeeee;
+    padding: 0px;
+    margin: 5px;
+  }
+  .refundquestion{
+      color:#cc1111;
+      margin:2px 5px 3px 5px;
+  }
+  .extrasmallred{
+      color:#cc1111;
+      font-size:10px;
+      text-align:left;
+  }
+   #profiltabelamala{
+       display:none;
+   }
+#profiltabelavelika {
+    display: block;
+}
+      
+@media (min-width:450px) and (max-width:690px) {
+    .steps{
+        display:none;
+    }
+}
+@media (min-width:450px) and (max-width:768px) {
+   .navbar-sv-red .navbar-brand {
+    padding:5px 15px;
+    }
+}
+@media (max-width: 767px) {
+    .navbar-sv-red .navbar-nav > li > a {
+        line-height: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+      #profiltabelamala{
+       display:block;
+   }
+   #profiltabelavelika{
+       display:none;
+   }
+   .photocredits{
+       display:none;
+   }
+}
+
+@media (max-width: 991px) {
+    .ili {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+@media (min-width:760px) and (max-width:1190px){
+    .steps li {
+      display: inline-block;
+    margin-bottom: 3px;
+    width: 17%;
+    margin-right: 3px;
+    margin-left: 3px;
+    font-size: 11px;
+}
+.steps li:last-of-type{
+    width:22%;
+}
+.steps li a, .steps li p {
+    
+    padding: 15px 6px;
+    
+}
+.numberCircle {
+   
+    margin-right: 8px;
+}
+}
+@media (min-width:600px) and (max-width:780px){
+    .steps li {
+      display: inline-block;
+    margin-bottom: 3px;
+    width: 18%;
+    margin-right: 3px;
+    margin-left: 3px;
+    font-size: 11px;
+}
+.steps li:last-of-type{
+    width:21%;
+}
+.steps li a, .steps li p {
+    
+    padding: 15px 6px;
+    font-size:10px;
+    text-indent:5px;
+    
+}
+.numberCircle {
+   
+    margin-right: 1px;
+}
+}
+
+.napomena{
+    color:#cc1111; 
+    font-size:14px;
+    margin-top:20px;
+}
+.izaberipov.sakrij{
+    display: none;
+}

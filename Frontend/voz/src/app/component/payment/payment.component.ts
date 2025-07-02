@@ -15,7 +15,7 @@ export class PaymentComponent implements OnInit {
 
   ngOnInit(): void {
     // Load Stripe.js
-    this.stripe = loadStripe('your-publishable-key'); // Publishable key from Stripe Dashboard
+    this.stripe = loadStripe('pk_test_51ReJ8uR6oXrsxTdgMYJKY8MeAEb8UUtEW3vG3qCSWCOiX4gdQH51RN5tkCoGvuxXeg64KTAJXPJihL2AsOm1niKz004EMoRGoF'); // Publishable key za stripe
   }
 
   async createCheckoutSession() {

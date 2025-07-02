@@ -8,6 +8,8 @@ import { ProfileComponent } from './component/profile/profile.component';
 import { AddAdminComponent } from './component/add-admin/add-admin.component';
 import { UserListComponent } from './component/user-list/user-list.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
+import { CancelComponent } from './component/cancel/cancel.component';
+import { SuccessComponent } from './component/success/success.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -18,6 +20,8 @@ const routes: Routes = [
   { path: 'user-list', component:UserListComponent },
   { path: 'dodaj-admin', component:AddAdminComponent },
   { path: 'user-profile/:id', component: UserProfileComponent },
+  { path: 'success', component: SuccessComponent },
+  { path: 'cancel', component: CancelComponent },
 ];
 
 @NgModule({
