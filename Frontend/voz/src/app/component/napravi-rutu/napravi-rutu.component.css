@@ -1,0 +1,137 @@
+/* Osnovna forma */
+form {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+/* Stil za dugmadi */
+button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Polja za unos */
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  border-color: #4CAF50;
+  outline: none;
+}
+
+/* Za tipa datuma */
+input[type="datetime-local"] {
+  cursor: pointer;
+}
+
+/* Dynamicka tabela stanica */
+.table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th, .table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.table th {
+  background-color: #f4f4f4;
+  color: #333;
+  font-weight: bold;
+}
+
+.table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Stil za dugmadi u tabeli */
+.table .btn-remove {
+  background-color: #f44336;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.table .btn-remove:hover {
+  background-color: #d32f2f;
+}
+
+.table .btn-remove:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.table .btn-remove:focus {
+  outline: none;
+}
+
+/* Dodatne stilizacije */
+label {
+  font-weight: bold;
+}
+
+/* Specifične promene za input i select da budu kraći */
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+  width: 300px; /* Dati inputima i selectima manju širinu */
+  margin-right: 10px; /* Razmak između inputa */
+}
+
+/* Poruke o grešci/uspehu */
+.alert {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}

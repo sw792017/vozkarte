@@ -4,9 +4,6 @@ import com.stanica.vozkarte.dto.RegisterUserDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.entity.Role;
 import com.stanica.vozkarte.entity.User;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
-import static com.stanica.vozkarte.service.impl.AuthService.hashPassword;
 
 public class UserMapper {
 

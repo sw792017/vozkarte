@@ -1,7 +1,7 @@
 package com.stanica.vozkarte.dto;
 
 import com.stanica.vozkarte.entity.Schedule;
-import com.stanica.vozkarte.entity.TrainClass;
+import com.stanica.vozkarte.entity.TicketClass;
 import com.stanica.vozkarte.entity.User;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -22,7 +22,7 @@ public class TicketDTO {
 
     private Long userId;           // ili UserDTO ako želiš detalje o korisniku
     private Long scheduleId;       // ili ScheduleDTO
-    private Long trainClassId;     // ili naziv klase ako ne treba ID
+    private Long ticketClassId;     // ili naziv klase ako ne treba ID
 
     private String firstName;
     private String lastName;

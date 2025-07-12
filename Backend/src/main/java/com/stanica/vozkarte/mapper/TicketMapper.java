@@ -1,6 +1,6 @@
 package com.stanica.vozkarte.mapper;
 
-
+/*
 import com.stanica.vozkarte.dto.TicketDTO;
 import com.stanica.vozkarte.entity.Schedule;
 import com.stanica.vozkarte.entity.Ticket;
@@ -53,3 +53,4 @@ public class TicketMapper {
                 .build();
     }
 }
+*/

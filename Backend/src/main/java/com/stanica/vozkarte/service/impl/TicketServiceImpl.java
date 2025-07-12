@@ -1,5 +1,5 @@
 package com.stanica.vozkarte.service.impl;
-
+/*
 import com.stanica.vozkarte.dto.TicketDTO;
 import com.stanica.vozkarte.entity.Ticket;
 import com.stanica.vozkarte.mapper.TicketMapper;
@@ -22,3 +22,4 @@ public class TicketServiceImpl implements TicketService {
         return tickets.stream().map(TicketMapper::ticketToTicketDto).collect(Collectors.toList());
     }
 }
+*/

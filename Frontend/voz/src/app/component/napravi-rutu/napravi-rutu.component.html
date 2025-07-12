@@ -1,0 +1,70 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="routeForm">
+  <!-- Osnovni podaci o ruti -->
+  <div class="form-group">
+    <label for="imeRute">Ime Rute:</label>
+    <input type="text" formControlName="imeRute" id="imeRute" class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label for="voz">Voz:</label>
+    <select formControlName="voz" id="voz" class="form-control">
+      <option *ngFor="let voz of vozovi" [value]="voz.id">{{voz.name}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="datum">Datum Polaska:</label>
+    <input type="datetime-local" formControlName="vremedatumPolaska" id="datum" class="form-control" />
+  </div>
+
+  <!-- Tabela stanica, prikazuje se tek kada se 'mesta' učitaju -->
+  <div *ngIf="mestaLoaded; else loading">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Redni Broj</th>
+        <th>Stanica</th>
+        <th>Udaljenost (km)<br /><i>OPCIONO</i></th>
+        <th>Očekivana duzina puta do sledeće stanice (min) <br /><i>OPCIONO</i></th>
+        <th>Akcija</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="stanice">
+      <tr *ngFor="let stanica of stanice.controls; let i = index" [formGroupName]="i">
+        <td>{{i + 1}}</td>
+        <td>
+          <select formControlName="mesto" class="form-control">
+            <!-- Ovdje koristimo name direktno -->
+            <option *ngFor="let mesto of mesta" [value]="mesto.id">{{mesto.name}}</option>
+          </select>
+        </td>
+        <td>
+          <input formControlName="udaljenost" class="form-control" type="number" [attr.disabled]="i === stanice.controls.length - 1 ? true : null" />
+        </td>
+        <td>
+          <input formControlName="vreme" class="form-control" type="number" [attr.disabled]="i === stanice.controls.length - 1 ? true : null" />
+        </td>
+        <td>
+          <button type="button" class="btn-remove" (click)="removeStation(i)" [disabled]="stanice.controls.length <= 2">Obriši</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loading>
+  <p>Učitavanje stanica...</p>
+</ng-template>
+
+  <button type="button" (click)="addStation()">Dodaj Stanicu</button>
+  <button type="submit" [disabled]="routeForm.invalid">Dodaj Rutu</button>
+</form>
+
+<br />
+<div *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+</div>

@@ -1,0 +1,70 @@
+<div class="add-station-form">
+  <h2 style="text-align: center;">Dodaj Novu Stanicu</h2>
+  
+  <form (ngSubmit)="onSubmit()" #stationForm="ngForm">
+    <!-- Naziv Stanice -->
+    <div class="form-group">
+      <label for="name">Naziv stanice:</label>
+      <input 
+        type="text" 
+        id="name" 
+        [(ngModel)]="stationData.name" 
+        name="name" 
+        required 
+        #name="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': name.touched && name.invalid}" />
+      <div *ngIf="name.touched && name.invalid" class="invalid-feedback">
+        Naziv stanice je obavezan.
+      </div>
+    </div>
+
+    <!-- X Koordinata -->
+    <div class="form-group">
+      <label for="x">X Koordinata:</label>
+      <input 
+        type="number" 
+        id="x" 
+        [(ngModel)]="stationData.x" 
+        name="x" 
+        required 
+        min="-90" max="90" 
+        #x="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': x.touched && x.invalid}" />
+      <div *ngIf="x.touched && x.invalid" class="invalid-feedback">
+        X koordinata je obavezna i mora biti između -90 i 90.
+      </div>
+    </div>
+
+    <!-- Y Koordinata -->
+    <div class="form-group">
+      <label for="y">Y Koordinata:</label>
+      <input 
+        type="number" 
+        id="y" 
+        [(ngModel)]="stationData.y" 
+        name="y" 
+        required 
+        min="-180" max="180" 
+        #y="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': y.touched && y.invalid}" />
+      <div *ngIf="y.touched && y.invalid" class="invalid-feedback">
+        Y koordinata je obavezna i mora biti između -180 i 180.
+      </div>
+    </div>
+
+    <!-- Greška ili Uspeh -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Submit dugme -->
+    <button type="submit" [disabled]="stationForm.invalid">Dodaj Stanicu</button>
+  </form>
+</div>

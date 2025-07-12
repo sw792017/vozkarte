@@ -17,8 +17,8 @@ import java.util.List;
 @RequestMapping("/api/ticket")
 public class TicketController {
 
-    private TicketService  ticketService;
-
+    //private TicketService  ticketService;
+/*
     @GetMapping("/getAll")
     public ResponseEntity<?> getAllTickets() {
         try{
@@ -28,7 +28,7 @@ public class TicketController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
-
+*/
     // Samo za demonstraciju
     @GetMapping("/kartaPretraga")
     public List<KartaPretraga> getKartaPretraga() {

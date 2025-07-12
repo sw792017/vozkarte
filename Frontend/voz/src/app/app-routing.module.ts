@@ -10,6 +10,9 @@ import { UserListComponent } from './component/user-list/user-list.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
 import { CancelComponent } from './component/cancel/cancel.component';
 import { SuccessComponent } from './component/success/success.component';
+import { DodajVozComponent } from './component/dodaj-voz/dodaj-voz.component';
+import { DodajStanicuComponent } from './component/dodaj-stanicu/dodaj-stanicu.component';
+import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -22,6 +25,9 @@ const routes: Routes = [
   { path: 'user-profile/:id', component: UserProfileComponent },
   { path: 'success', component: SuccessComponent },
   { path: 'cancel', component: CancelComponent },
+  { path: 'dodaj-voz', component: DodajVozComponent },
+  { path: 'dodaj-stanicu', component: DodajStanicuComponent },
+  { path: 'napravi-rutu', component: NapraviRutuComponent },
 ];
 
 @NgModule({

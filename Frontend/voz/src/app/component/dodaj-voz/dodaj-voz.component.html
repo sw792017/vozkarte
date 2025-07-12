@@ -1,0 +1,82 @@
+<div class="add-train-form">
+  <h2 style="text-align: center;">Dodaj Novi Voz</h2>
+  
+  <form (ngSubmit)="onSubmit()" #trainForm="ngForm">
+    <div class="form-group">
+      <label for="name">Naziv voza:</label>
+      <input 
+        type="text" 
+        id="name" 
+        [(ngModel)]="trainData.name" 
+        name="name" 
+        required 
+        #name="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': name.touched && name.invalid}" />
+      <div *ngIf="name.touched && name.invalid" class="invalid-feedback">
+        Naziv voza je obavezan.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="seatsClass1">Broj sedišta klase 1:</label>
+      <input 
+        type="number" 
+        id="seatsClass1" 
+        [(ngModel)]="trainData.seatsClass1" 
+        name="seatsClass1" 
+        required 
+        min="1" 
+        #seatsClass1="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': seatsClass1.touched && seatsClass1.invalid}" />
+      <div *ngIf="seatsClass1.touched && seatsClass1.invalid" class="invalid-feedback">
+        Broj sedišta klase 1 je obavezan i mora biti veći od 0.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="seatsClass2">Broj sedišta klase 2:</label>
+      <input 
+        type="number" 
+        id="seatsClass2" 
+        [(ngModel)]="trainData.seatsClass2" 
+        name="seatsClass2" 
+        required 
+        min="1" 
+        #seatsClass2="ngModel" 
+        class="form-control" 
+        [ngClass]="{'is-invalid': seatsClass2.touched && seatsClass2.invalid}" />
+      <div *ngIf="seatsClass2.touched && seatsClass2.invalid" class="invalid-feedback">
+        Broj sedišta klase 2 je obavezan i mora biti veći od 0.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="seatsClass2">Brzina (km/h):</label>
+      <input 
+        type="number" 
+        id="speed" 
+        [(ngModel)]="trainData.speed" 
+        name="speed" 
+        required 
+        min="1" 
+        #speed="ngModel"
+        class="form-control" 
+        [ngClass]="{'is-invalid': speed.touched && speed.invalid}" />
+      <div *ngIf="speed.touched && speed.invalid" class="invalid-feedback">
+        Brzina mora da je veća od 0.
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <button type="submit" [disabled]="trainForm.invalid">Dodaj Voz</button>
+  </form>
+</div>
