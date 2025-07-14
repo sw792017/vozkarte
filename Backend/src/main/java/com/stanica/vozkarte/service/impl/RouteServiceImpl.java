@@ -9,10 +9,16 @@ import com.stanica.vozkarte.repository.*;
 import com.stanica.vozkarte.service.RouteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class RouteServiceImpl implements RouteService {
@@ -135,15 +141,15 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public List<GetRouteDTO> getAllRoutes() {
-        List<Route> routes = routeRepository.findAll();
-        List<GetRouteDTO> routeDTOs = new ArrayList<>();
+    public Page<GetRouteDTO> getAllRoutes(Pageable pageable) {
+        Page<Route> routesPage = routeRepository.findAll(pageable);
 
-        for (Route route : routes) {
+        List<GetRouteDTO> routeDTOs = new ArrayList<>();
+        for (Route route : routesPage.getContent()) {
             GetRouteDTO routeDTO = new GetRouteDTO();
             routeDTO.setId(route.getId());
             routeDTO.setName(route.getName());
-            routeDTO.setTrainName(route.getTrain().getName());  // Pretpostavljamo da Train ima getName()
+            routeDTO.setTrainName(route.getTrain().getName());
             routeDTO.setDepartureTime(route.getDepartureTime());
 
             // Schedules
@@ -152,7 +158,7 @@ public class RouteServiceImpl implements RouteService {
             for (Schedule schedule : schedules) {
                 GetScheduleDTO GetScheduleDTO = new GetScheduleDTO();
                 GetScheduleDTO.setId(schedule.getId());
-                GetScheduleDTO.setStationName(schedule.getStation().getName()); // Pretpostavljamo da Station ima getName()
+                GetScheduleDTO.setStationName(schedule.getStation().getName());
                 GetScheduleDTO.setSequenceNumber(schedule.getSequenceNumber());
                 GetScheduleDTO.setAvailableSeatsClass1(schedule.getAvailableSeatsClass1());
                 GetScheduleDTO.setAvailableSeatsClass2(schedule.getAvailableSeatsClass2());
@@ -168,7 +174,7 @@ public class RouteServiceImpl implements RouteService {
             for (Line line : lines) {
                 GetLineDTO lineDTO = new GetLineDTO();
                 lineDTO.setId(line.getId());
-                lineDTO.setStartStationName(line.getStartStation().getName()); // Pretpostavljamo da Station ima getName()
+                lineDTO.setStartStationName(line.getStartStation().getName());
                 lineDTO.setEndStationName(line.getEndStation().getName());
                 lineDTO.setDepartureTime(line.getDepartureTime());
                 lineDTO.setArrivalTime(line.getArrivalTime());
@@ -179,6 +185,50 @@ public class RouteServiceImpl implements RouteService {
             routeDTOs.add(routeDTO);
         }
 
-        return routeDTOs;
+        return new PageImpl<>(routeDTOs, pageable, routesPage.getTotalElements());
+    }
+
+    @Override
+    public GetRouteWithTimeDTO getRouteById(Long id) {
+        Route route = routeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Route not found"));
+
+        GetRouteWithTimeDTO dto = new GetRouteWithTimeDTO();
+        dto.setId(route.getId());
+        dto.setName(route.getName());
+        dto.setTrainName(route.getTrain().getName());
+        dto.setDepartureTime(route.getDepartureTime());
+
+        List<GetScheduleWithTimeDTO> schedules = new ArrayList<>();
+        List<Schedule> scheduleList = scheduleRepository.findByRoute(route);
+        LocalDateTime currentTime = route.getDepartureTime();
+
+        for (Schedule s : scheduleList.stream()
+                .sorted(Comparator.comparing(Schedule::getSequenceNumber)).toList()) {
+            GetScheduleWithTimeDTO sDTO = new GetScheduleWithTimeDTO();
+            sDTO.setId(s.getId());
+            sDTO.setStationName(s.getStation().getName());
+            sDTO.setSequenceNumber(s.getSequenceNumber());
+            sDTO.setArrivalTimeAtStation(currentTime);
+
+            currentTime = currentTime.plusMinutes((long) s.getTravelTimeToNextStation());
+            schedules.add(sDTO);
+        }
+
+        dto.setSchedulesWithTimes(schedules);
+
+        List<GetLineDTO> lines = lineRepository.findByRoute(route).stream().map(line -> {
+            GetLineDTO lineDTO = new GetLineDTO();
+            lineDTO.setId(line.getId());
+            lineDTO.setStartStationName(line.getStartStation().getName());
+            lineDTO.setEndStationName(line.getEndStation().getName());
+            lineDTO.setDepartureTime(line.getDepartureTime());
+            lineDTO.setArrivalTime(line.getArrivalTime());
+            return lineDTO;
+        }).collect(Collectors.toList());
+
+        dto.setLines(lines);
+
+        return dto;
     }
 }

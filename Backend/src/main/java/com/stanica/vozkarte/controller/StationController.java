@@ -1,17 +1,17 @@
 package com.stanica.vozkarte.controller;
 
-import com.stanica.vozkarte.dto.GetRouteDTO;
-import com.stanica.vozkarte.dto.RouteDTO;
-import com.stanica.vozkarte.dto.StationDTO;
-import com.stanica.vozkarte.dto.TrainDTO;
+import com.stanica.vozkarte.dto.*;
 import com.stanica.vozkarte.exception.RouteAlreadyExistsException;
 import com.stanica.vozkarte.exception.StationAlreadyExistsException;
 import com.stanica.vozkarte.exception.TrainAlreadyExistsException;
+import com.stanica.vozkarte.service.LineService;
 import com.stanica.vozkarte.service.RouteService;
 import com.stanica.vozkarte.service.StationService;
 import com.stanica.vozkarte.service.TrainService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,6 +29,7 @@ public class StationController {
     private TrainService trainService;
     private StationService stationService;
     private RouteService routeService;
+    private LineService lineService;
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/addTrain")
@@ -107,8 +108,27 @@ public class StationController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/getRoutes")
-    public List<GetRouteDTO> getRoutes() {
-        return routeService.getAllRoutes();
+    public Page<GetRouteDTO> getRoutes(Pageable pageable) {
+        return routeService.getAllRoutes(pageable);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/addLine")
+    public ResponseEntity<?> addLine(@RequestBody AddLineRequestDTO dto) {
+        try {
+            lineService.addLine(dto);
+            return ResponseEntity.ok(Map.of("message", "Linija uspešno dodata"));
+        } catch (RuntimeException e) {
+            return ResponseEntity
+                    .badRequest()
+                    .body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getRoute/{id}")
+    public GetRouteWithTimeDTO getRouteById(@PathVariable Long id) {
+        return routeService.getRouteById(id);
     }
 
 }

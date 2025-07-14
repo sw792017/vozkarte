@@ -1,0 +1,42 @@
+.route-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.route-table th,
+.route-table td {
+  border: 1px solid #ddd;
+  padding: 12px 8px;
+  text-align: left;
+}
+
+.route-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.route-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.route-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.route-table button {
+  padding: 6px 12px;
+  background-color: #28a745;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.route-table button:hover {
+  background-color: #218838;
+}
+
+td div {
+  margin-bottom: 4px;
+}

@@ -1,0 +1,40 @@
+<div *ngIf="route">
+  <h1>{{ route.name }}</h1>
+  <p>Train: {{ route.trainName }}</p>
+  <p>Departure: {{ route.departureTime }}</p>
+
+  <div *ngIf="route.lines?.length">
+    <h3>Existing Lines</h3>
+    <ul>
+        <li *ngFor="let l of route.lines">
+        {{ l.startStationName }} → {{ l.endStationName }}
+        ({{ l.departureTime | date:'shortTime' }} - {{ l.arrivalTime | date:'shortTime' }})
+        </li>
+    </ul>
+    </div>
+
+  <h2>Add Line</h2>
+
+  <label>Start Station:</label>
+  <select [(ngModel)]="startStationId" (change)="updateTimes()">
+    <option *ngFor="let s of route.schedulesWithTimes" [value]="s.id">{{ s.stationName }}</option>
+  </select>
+
+  <label>End Station:</label>
+  <select [(ngModel)]="endStationId" (change)="updateTimes()">
+    <option *ngFor="let s of route.schedulesWithTimes" [value]="s.id">{{ s.stationName }}</option>
+  </select>
+
+    <p>Polazak: {{ departureTime | date: 'shortTime' }}</p>
+    <p>Dolazak: {{ arrivalTime | date: 'shortTime' }}</p>
+
+    <button (click)="addLine()" [disabled]="isInvalid()">Add Line</button>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+</div>

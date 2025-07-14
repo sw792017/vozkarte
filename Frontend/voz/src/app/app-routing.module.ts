@@ -14,6 +14,7 @@ import { DodajVozComponent } from './component/dodaj-voz/dodaj-voz.component';
 import { DodajStanicuComponent } from './component/dodaj-stanicu/dodaj-stanicu.component';
 import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.component';
 import { RouteListComponent } from './component/route-list/route-list.component';
+import { PogledajRutuComponent } from './component/pogledaj-rutu/pogledaj-rutu.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -30,6 +31,7 @@ const routes: Routes = [
   { path: 'dodaj-stanicu', component: DodajStanicuComponent },
   { path: 'napravi-rutu', component: NapraviRutuComponent },
   { path: 'pogledaj-rute', component: RouteListComponent },
+  { path: 'ruta/:id', component: PogledajRutuComponent },
 ];
 
 @NgModule({

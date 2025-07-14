@@ -24,3 +24,11 @@ export interface GetRouteDto {
   schedules: GetScheduleDto[];
   lines: GetLineDto[];
 }
+
+export interface Page<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number; // trenutna stranica
+  size: number;
+}

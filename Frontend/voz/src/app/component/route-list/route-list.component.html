@@ -1,25 +1,37 @@
-<div *ngFor="let route of routes" class="route-card">
-  <h3>{{ route.name }} ({{ route.trainName }})</h3>
-  <p>Departure: {{ route.departureTime | date:'short' }}</p>
+<table class="route-table">
+  <thead>
+    <tr>
+      <th>Ime rute</th>
+      <th>Voz</th>
+      <th>Vreme polaska</th>
+      <th>Raspored</th>
+      <th>Linije</th>
+      <th>Akcija</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let route of routes">
+      <td>{{ route.name }}</td>
+      <td>{{ route.trainName }}</td>
+      <td>{{ route.departureTime | date: 'short' }}</td>
+      <td>
+        <span *ngFor="let schedule of route.schedules; let isLast = last">
+          {{ schedule.stationName }}<span *ngIf="!isLast"> → </span>
+        </span>
+      </td>
+      <td>
+        <div *ngFor="let line of route.lines">
+          {{ line.startStationName }} → {{ line.endStationName }}
+          ({{ line.departureTime | date: 'shortTime' }} - {{ line.arrivalTime | date: 'shortTime' }})
+        </div>
+      </td>
+      <td>
+        <button (click)="goToRoute(route.id)">Otvori</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-  <button [routerLink]="['/route', route.id]">Vidi detalje</button>
-
-  <h4>Schedules:</h4>
-  <ul>
-    <li *ngFor="let s of route.schedules">
-      {{ s.sequenceNumber }}. {{ s.stationName }} -
-      Class1: {{ s.availableSeatsClass1 }},
-      Class2: {{ s.availableSeatsClass2 }},
-      Distance: {{ s.distance | number:'1.1-2' }} km
-    </li>
-  </ul>
-
-  <h4>Lines:</h4>
-  <ul>
-    <li *ngFor="let l of route.lines">
-      {{ l.startStationName }} → {{ l.endStationName }},
-      Departure: {{ l.departureTime | date:'shortTime' }},
-      Arrival: {{ l.arrivalTime | date:'shortTime' }}
-    </li>
-  </ul>
-</div>
+<button (click)="previousPage()" [disabled]="currentPage === 0">Prethodna</button>
+<button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">Sledeća</button>
+<p>Strana {{ currentPage + 1 }} od {{ totalPages }}</p>

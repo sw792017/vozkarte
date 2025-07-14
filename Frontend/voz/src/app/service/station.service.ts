@@ -1,11 +1,12 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { VozDTO } from '../model/voz-dto';
 import { Observable } from 'rxjs';
 import { StationDTO } from '../model/station-dto';
 import { RouteDTO } from '../model/route-dto';
 import { map } from 'rxjs/operators';
-import { GetRouteDto } from '../model/get-route-dto';
+import { GetRouteDto, Page } from '../model/get-route-dto';
+import { GetRouteWithTimeDto } from '../model/route-with-time-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -61,11 +62,26 @@ export class StationService {
     return this.http.post(`${this.apiUrl}/addRoute`, routeDTO, { headers });
   }
 
-  // Ovaj metod konvertuje stringove u Date objekte
-  getRoutes(): Observable<GetRouteDto[]> {
+  getRoutes(page: number, size: number): Observable<Page<GetRouteDto>> {
     const token = sessionStorage.getItem('token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-    return this.http.get<GetRouteDto[]>(`${this.apiUrl}/getRoutes`, { headers });
+    const params = new HttpParams()
+    .set('page', page.toString())
+    .set('size', size.toString());
+
+    return this.http.get<Page<GetRouteDto>>(`${this.apiUrl}/getRoutes`, { headers, params });
+  }
+
+  getRouteById(id: number): Observable<GetRouteWithTimeDto> {
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.get<GetRouteWithTimeDto>(`${this.apiUrl}/getRoute/${id}`, { headers });
+  }
+
+  addLine(request: any): Observable<any> {
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.post(`${this.apiUrl}/addLine`, request, { headers });
   }
 }
