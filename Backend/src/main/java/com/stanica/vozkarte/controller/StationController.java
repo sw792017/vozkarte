@@ -1,5 +1,6 @@
 package com.stanica.vozkarte.controller;
 
+import com.stanica.vozkarte.dto.GetRouteDTO;
 import com.stanica.vozkarte.dto.RouteDTO;
 import com.stanica.vozkarte.dto.StationDTO;
 import com.stanica.vozkarte.dto.TrainDTO;
@@ -102,6 +103,12 @@ public class StationController {
             response.put("message", "Ruta sa tim imenom vec postoji");
             return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
         }
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getRoutes")
+    public List<GetRouteDTO> getRoutes() {
+        return routeService.getAllRoutes();
     }
 
 }

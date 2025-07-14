@@ -21,6 +21,7 @@ import { CancelComponent } from './component/cancel/cancel.component';
 import { DodajVozComponent } from './component/dodaj-voz/dodaj-voz.component';
 import { DodajStanicuComponent } from './component/dodaj-stanicu/dodaj-stanicu.component';
 import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.component';
+import { RouteListComponent } from './component/route-list/route-list.component';
 
 @NgModule({
   declarations: [
@@ -39,7 +40,8 @@ import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.comp
     CancelComponent,
     DodajVozComponent,
     DodajStanicuComponent,
-    NapraviRutuComponent
+    NapraviRutuComponent,
+    RouteListComponent
   ],
   imports: [
     BrowserModule,

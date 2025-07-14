@@ -39,5 +39,5 @@ public class Schedule {
     private double distance; // Razdaljina između trenutne stanice i sledeće
 
     @Column(name = "travel_time_to_next_station")
-    private int travelTimeToNextStation; // Vreme putovanja do sledeće stanice u minutama
+    private double travelTimeToNextStation; // Vreme putovanja do sledeće stanice u minutama
 }

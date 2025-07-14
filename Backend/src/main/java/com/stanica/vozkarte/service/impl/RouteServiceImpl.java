@@ -1,22 +1,12 @@
 package com.stanica.vozkarte.service.impl;
 
-import com.stanica.vozkarte.dto.RouteDTO;
-import com.stanica.vozkarte.dto.StationDTO;
-import com.stanica.vozkarte.entity.Route;
-import com.stanica.vozkarte.entity.Schedule;
-import com.stanica.vozkarte.entity.Station;
-import com.stanica.vozkarte.entity.Train;
+import com.stanica.vozkarte.dto.*;
+import com.stanica.vozkarte.entity.*;
 import com.stanica.vozkarte.exception.RouteAlreadyExistsException;
 import com.stanica.vozkarte.exception.StationAlreadyExistsException;
-import com.stanica.vozkarte.exception.TrainAlreadyExistsException;
-import com.stanica.vozkarte.mapper.StationMapper;
 import com.stanica.vozkarte.mapper.RouteMapper;
-import com.stanica.vozkarte.repository.RouteRepository;
-import com.stanica.vozkarte.repository.ScheduleRepository;
-import com.stanica.vozkarte.repository.StationRepository;
-import com.stanica.vozkarte.repository.TrainRepository;
+import com.stanica.vozkarte.repository.*;
 import com.stanica.vozkarte.service.RouteService;
-import com.stanica.vozkarte.service.StationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -41,6 +31,9 @@ public class RouteServiceImpl implements RouteService {
 
     @Autowired
     private ScheduleRepository scheduleRepository;
+
+    @Autowired
+    private LineRepository lineRepository;
 
     // Metoda koja obrađuje rutu
     @Override
@@ -139,5 +132,53 @@ public class RouteServiceImpl implements RouteService {
         double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
         return EARTH_RADIUS * c;  // Rezultat u kilometrima
+    }
+
+    @Override
+    public List<GetRouteDTO> getAllRoutes() {
+        List<Route> routes = routeRepository.findAll();
+        List<GetRouteDTO> routeDTOs = new ArrayList<>();
+
+        for (Route route : routes) {
+            GetRouteDTO routeDTO = new GetRouteDTO();
+            routeDTO.setId(route.getId());
+            routeDTO.setName(route.getName());
+            routeDTO.setTrainName(route.getTrain().getName());  // Pretpostavljamo da Train ima getName()
+            routeDTO.setDepartureTime(route.getDepartureTime());
+
+            // Schedules
+            List<GetScheduleDTO> GetScheduleDTOs = new ArrayList<>();
+            List<Schedule> schedules = scheduleRepository.findByRoute(route);
+            for (Schedule schedule : schedules) {
+                GetScheduleDTO GetScheduleDTO = new GetScheduleDTO();
+                GetScheduleDTO.setId(schedule.getId());
+                GetScheduleDTO.setStationName(schedule.getStation().getName()); // Pretpostavljamo da Station ima getName()
+                GetScheduleDTO.setSequenceNumber(schedule.getSequenceNumber());
+                GetScheduleDTO.setAvailableSeatsClass1(schedule.getAvailableSeatsClass1());
+                GetScheduleDTO.setAvailableSeatsClass2(schedule.getAvailableSeatsClass2());
+                GetScheduleDTO.setDistance(schedule.getDistance());
+                GetScheduleDTO.setTravelTimeToNextStation(schedule.getTravelTimeToNextStation());
+                GetScheduleDTOs.add(GetScheduleDTO);
+            }
+            routeDTO.setSchedules(GetScheduleDTOs);
+
+            // Lines
+            List<GetLineDTO> lineDTOs = new ArrayList<>();
+            List<Line> lines = lineRepository.findByRoute(route);
+            for (Line line : lines) {
+                GetLineDTO lineDTO = new GetLineDTO();
+                lineDTO.setId(line.getId());
+                lineDTO.setStartStationName(line.getStartStation().getName()); // Pretpostavljamo da Station ima getName()
+                lineDTO.setEndStationName(line.getEndStation().getName());
+                lineDTO.setDepartureTime(line.getDepartureTime());
+                lineDTO.setArrivalTime(line.getArrivalTime());
+                lineDTOs.add(lineDTO);
+            }
+            routeDTO.setLines(lineDTOs);
+
+            routeDTOs.add(routeDTO);
+        }
+
+        return routeDTOs;
     }
 }

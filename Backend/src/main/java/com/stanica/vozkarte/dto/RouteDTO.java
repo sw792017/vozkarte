@@ -15,5 +15,7 @@ public class RouteDTO {
     private Long voz;
     private String imeRute;
     private String vremedatumPolaska;
-    private List<RasporedDTO> stanice;
+    private List<ScheduleDTO> stanice;
+    private List<LineDTO> linije;
+
 }

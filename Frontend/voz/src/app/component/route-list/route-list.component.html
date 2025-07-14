@@ -1,0 +1,25 @@
+<div *ngFor="let route of routes" class="route-card">
+  <h3>{{ route.name }} ({{ route.trainName }})</h3>
+  <p>Departure: {{ route.departureTime | date:'short' }}</p>
+
+  <button [routerLink]="['/route', route.id]">Vidi detalje</button>
+
+  <h4>Schedules:</h4>
+  <ul>
+    <li *ngFor="let s of route.schedules">
+      {{ s.sequenceNumber }}. {{ s.stationName }} -
+      Class1: {{ s.availableSeatsClass1 }},
+      Class2: {{ s.availableSeatsClass2 }},
+      Distance: {{ s.distance | number:'1.1-2' }} km
+    </li>
+  </ul>
+
+  <h4>Lines:</h4>
+  <ul>
+    <li *ngFor="let l of route.lines">
+      {{ l.startStationName }} → {{ l.endStationName }},
+      Departure: {{ l.departureTime | date:'shortTime' }},
+      Arrival: {{ l.arrivalTime | date:'shortTime' }}
+    </li>
+  </ul>
+</div>

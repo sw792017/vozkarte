@@ -4,6 +4,8 @@ import { VozDTO } from '../model/voz-dto';
 import { Observable } from 'rxjs';
 import { StationDTO } from '../model/station-dto';
 import { RouteDTO } from '../model/route-dto';
+import { map } from 'rxjs/operators';
+import { GetRouteDto } from '../model/get-route-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -57,5 +59,13 @@ export class StationService {
 
     // Slanje POST zahteva na backend sa StationDTO i Authorization header-om
     return this.http.post(`${this.apiUrl}/addRoute`, routeDTO, { headers });
+  }
+
+  // Ovaj metod konvertuje stringove u Date objekte
+  getRoutes(): Observable<GetRouteDto[]> {
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    return this.http.get<GetRouteDto[]>(`${this.apiUrl}/getRoutes`, { headers });
   }
 }
