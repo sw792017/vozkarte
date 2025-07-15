@@ -48,34 +48,35 @@ export class HomeComponent implements OnInit {
 
   // Kreiranje FilterDTO objekta i slanje na backend
   searchTickets(): void {
-    const filterDTO: FilterDTO = {
-      startStationId: this.startStationId,
-      endStationId: this.endStationId,
-      travelDate: this.travelDate,
-      pageNumber: this.currentPage,
-      pageSize: this.pageSize
-    };
+  const filterDTO: FilterDTO = {
+    startStationId: this.startStationId,
+    endStationId: this.endStationId,
+    travelDate: this.travelDate,
+    pageNumber: this.currentPage,
+    pageSize: this.pageSize
+  };
 
-    console.log("FilterDTO pre slanja:", filterDTO);
+  console.log("FilterDTO pre slanja:", filterDTO);
 
-    this.kartaService.getFilteredKarte(filterDTO).subscribe(
-      (response) => {
-        console.log('Pretraga karata:', response);  // Loguj ceo odgovor sa servera
+  this.kartaService.getFilteredKarte(filterDTO).subscribe(
+    (response) => {
+      console.log('Pretraga karata:', response);  // Loguj ceo odgovor sa servera
 
-        // S obzirom na to da je odgovor direktan niz, dodeljujemo podatke direktno u this.karte
-        if (response && Array.isArray(response)) {
-          this.karte = response;  // Dodeljujemo niz karata
-        } else {
-          console.error('Nema karata u odgovoru');
-          this.karte = []; // Ako nije niz ili je prazan, dodeljujemo prazan niz
-        }
-      },
-      (error) => {
-        console.error('Greška pri pretrazi karata', error);
-        this.karte = []; // Ako dođe do greške
+      if (response && response.content && Array.isArray(response.content)) {
+        this.karte = response.content;  // Niz sa kartama
+        this.totalPages = response.totalPages; // Ukupan broj stranica
+        this.totalKarte = response.totalElements; // Ukupan broj karata
+      } else {
+        console.error('Nema karata u odgovoru');
+        this.karte = []; // Ako nije niz ili je prazan, dodeljujemo prazan niz
       }
-    );
-  }
+    },
+    (error) => {
+      console.error('Greška pri pretrazi karata', error);
+      this.karte = [];  // Ako dođe do greške
+    }
+  );
+}
 
   onClassChange(selectedClass: string): void {
     this.selectedClass = selectedClass === 'prva' ? 'prva' : 'druga';

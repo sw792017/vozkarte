@@ -8,6 +8,7 @@ import com.stanica.vozkarte.dto.UserDTO;
 import com.stanica.vozkarte.service.LineService;
 import com.stanica.vozkarte.service.TicketService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,9 +37,9 @@ public class TicketController {
 
 */
     @PostMapping("/kartaFilter")
-    public ResponseEntity<List<KartaPretragaDTO>> getFilteredKarte(@RequestBody FilterDTO filterDTO) {
+    public ResponseEntity<Page<KartaPretragaDTO>> getFilteredKarte(@RequestBody FilterDTO filterDTO) {
         // Obrađuje filterDTO koji je stigao iz frontend-a
-        List<KartaPretragaDTO> karte = lineService.getFilteredKarte(filterDTO);
+        Page<KartaPretragaDTO> karte = lineService.getFilteredKarte(filterDTO);
 
         return ResponseEntity.ok(karte);  // Vraćamo listu karata u odgovoru
     }

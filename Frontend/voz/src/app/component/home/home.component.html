@@ -109,13 +109,14 @@
   </table>
 
   <!-- Paginacija -->
-  <div class="pagination">
+  <div class="total-info">
+    <p>Ukupan broj karata: {{ totalKarte }}</p>
+    </div>
+
+    <!-- Paginacija -->
+    <div class="pagination">
     <button (click)="previousPage()" [disabled]="currentPage === 0">Prethodna</button>
     <span>Strana {{ currentPage + 1 }} od {{ totalPages }}</span>
     <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Sledeća</button>
-  </div>
-
-  <div class="total-info">
-    <p>Ukupan broj karata: {{ totalKarte }}</p>
-  </div>
+    </div>
 </div>

@@ -11,6 +11,7 @@ import com.stanica.vozkarte.repository.*;
 import com.stanica.vozkarte.service.LineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -116,7 +117,7 @@ public class LineServiceImpl implements LineService {
     }
 
     @Override
-    public List<KartaPretragaDTO> getFilteredKarte(FilterDTO filterDTO){
+    public Page<KartaPretragaDTO> getFilteredKarte(FilterDTO filterDTO){
         Specification<Line> specification = LineSpecification.filterByCriteria(filterDTO);
         Pageable pageable = PageRequest.of(filterDTO.getPageNumber(), filterDTO.getPageSize());
 
@@ -129,7 +130,7 @@ public class LineServiceImpl implements LineService {
         });
 
         // Mapiraj linije u KartaPretragaDTO
-        return mapirajLinijeUDTO(linesPage);
+        return convertListToPage(mapirajLinijeUDTO(linesPage), linesPage);
     }
 
 
@@ -207,6 +208,17 @@ public class LineServiceImpl implements LineService {
         }
 
         return kartaPretragaDTOList;
+    }
+
+    public Page<KartaPretragaDTO> convertListToPage(List<KartaPretragaDTO> list, Page<Line> linesPage) {
+        // Kreiraj Pageable objekat
+        Pageable pageable = linesPage.getPageable();
+
+        // Ukupan broj elemenata koji se slažu sa filterom
+        long totalElements =linesPage.getTotalElements();
+
+        // Kreiraj Page koristeći PageImpl, koji prima listu, pageable i ukupni broj elemenata
+        return new PageImpl<>(list, pageable, totalElements);
     }
 
 }
