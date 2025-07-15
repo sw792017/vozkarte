@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { loadStripe } from '@stripe/stripe-js';
+import { FilterDTO } from '../model/filter-dto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class KartaService {
-
   private apiUrl = 'http://localhost:8080/api/ticket';  // URL tvoje Spring aplikacije
 
   constructor(private http: HttpClient) {}
@@ -18,7 +18,17 @@ export class KartaService {
       page: page.toString(),
       size: size.toString()
     };
-    return this.http.get<any>(`${this.apiUrl}/kartaPretraga`);
+    return this.http.get<any>(`${this.apiUrl}/kartaFilter`);
+  }
+
+  getFilteredKarte(filterDTO: FilterDTO): Observable<any> {
+    // Postavljanje zaglavlja (ako je potrebno, trenutno nije potrebno za JWT)
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+
+    // Slanje POST zahteva sa filterDTO podacima kao telom
+    return this.http.post<any>(`${this.apiUrl}/kartaFilter`, filterDTO, { headers: headers });
   }
 
   async kupi(body: any) {

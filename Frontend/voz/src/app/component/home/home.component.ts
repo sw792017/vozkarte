@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { FilterDTO } from 'src/app/model/filter-dto';
+import { kartaPretraga } from 'src/app/model/karta-pretraga';
 import { KartaService } from 'src/app/service/karta.service';
 import { StationService } from 'src/app/service/station.service';
 
@@ -10,20 +12,25 @@ import { StationService } from 'src/app/service/station.service';
 })
 export class HomeComponent implements OnInit {
 
-  karte: any[] = [];  // Ovdje čuvamo karte
+  karte: kartaPretraga[] = [];  // Ovdje čuvamo karte
   currentPage: number = 0;  // Trenutna stranica
   totalPages: number = 0;   // Ukupan broj stranica
   pageSize: number = 10;    // Broj karata po stranici
   totalKarte: number = 0;   // Ukupan broj karata
 
   stations: any[] = []; // Lista stanica
-  stanicaod: number | null = null; // Trenutno selektovana stanica OD
-  stanicado: number | null = null; // Trenutno selektovana stanica DO
+  startStationId: number | null = null; // Trenutno selektovana stanica OD
+  endStationId: number | null = null; // Trenutno selektovana stanica DO
+  travelDate: string | null = null; // Datum putovanja
+  oneWay: boolean = true; // Da li je jedan smer
+  returnTrip: boolean = false; // Da li je povratno putovanje
+  classType: number = 2; // Razred
+  numberOfPassengers: number = 1; // Broj putnika
+  selectedClass: 'prva' | 'druga' = 'prva';  // Odabrana klasa (početno postavljena na 'prva')
 
   constructor(private kartaService: KartaService, private router: Router, private stationService:StationService) { }
 
   ngOnInit(): void {
-    this.loadKarte(this.currentPage);  // Učitaj karte na početnoj stranici
     this.loadStations();
   }
 
@@ -32,7 +39,6 @@ export class HomeComponent implements OnInit {
       (response) => {
         this.stations = response;  // Postavljamo stanice iz backend odgovora
         console.log('Podaci o stanicama:', this.stations);  // Proveri podatke u konzoli
-
       },
       (error) => {
         console.error('Greška pri učitavanju stanica', error);  // Logovanje greške ako nešto pođe po zlu
@@ -40,22 +46,46 @@ export class HomeComponent implements OnInit {
     );
   }
 
-  loadKarte(page: number): void {
-    this.kartaService.getAllKarte(page, this.pageSize).subscribe({
-      next: (data) => {
-        this.karte = data;  // Podaci su sada direktno lista karata
-        console.log('Podaci o kartama:', this.karte);  // Proveri podatke u konzoli
+  // Kreiranje FilterDTO objekta i slanje na backend
+  searchTickets(): void {
+    const filterDTO: FilterDTO = {
+      startStationId: this.startStationId,
+      endStationId: this.endStationId,
+      travelDate: this.travelDate,
+      pageNumber: this.currentPage,
+      pageSize: this.pageSize
+    };
+
+    console.log("FilterDTO pre slanja:", filterDTO);
+
+    this.kartaService.getFilteredKarte(filterDTO).subscribe(
+      (response) => {
+        console.log('Pretraga karata:', response);  // Loguj ceo odgovor sa servera
+
+        // S obzirom na to da je odgovor direktan niz, dodeljujemo podatke direktno u this.karte
+        if (response && Array.isArray(response)) {
+          this.karte = response;  // Dodeljujemo niz karata
+        } else {
+          console.error('Nema karata u odgovoru');
+          this.karte = []; // Ako nije niz ili je prazan, dodeljujemo prazan niz
+        }
       },
-      error: (err) => {
-        console.error('Greška pri učitavanju karata', err);
+      (error) => {
+        console.error('Greška pri pretrazi karata', error);
+        this.karte = []; // Ako dođe do greške
       }
-    });
+    );
   }
-// Navigacija na sledeću stranicu
+
+  onClassChange(selectedClass: string): void {
+    this.selectedClass = selectedClass === 'prva' ? 'prva' : 'druga';
+  }
+  
+  // Navigacija na sledeću stranicu
   nextPage(): void {
     if (this.currentPage < this.totalPages - 1) {
       this.currentPage++;
-      this.loadKarte(this.currentPage);
+      this.searchTickets();  // Ponovo pozivamo pretragu sa novom stranom
     }
   }
 
@@ -63,7 +93,7 @@ export class HomeComponent implements OnInit {
   previousPage(): void {
     if (this.currentPage > 0) {
       this.currentPage--;
-      this.loadKarte(this.currentPage);
+      this.searchTickets();  // Ponovo pozivamo pretragu sa novom stranom
     }
   }
 

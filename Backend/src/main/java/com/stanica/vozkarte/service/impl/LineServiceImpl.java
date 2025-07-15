@@ -1,21 +1,29 @@
 package com.stanica.vozkarte.service.impl;
 
 import com.stanica.vozkarte.dto.AddLineRequestDTO;
+import com.stanica.vozkarte.dto.FilterDTO;
+import com.stanica.vozkarte.dto.KartaPretragaDTO;
 import com.stanica.vozkarte.entity.Line;
 import com.stanica.vozkarte.entity.Route;
 import com.stanica.vozkarte.entity.Schedule;
-import com.stanica.vozkarte.repository.LineRepository;
-import com.stanica.vozkarte.repository.RouteRepository;
-import com.stanica.vozkarte.repository.ScheduleRepository;
-import com.stanica.vozkarte.repository.StationRepository;
+import com.stanica.vozkarte.entity.TicketClass;
+import com.stanica.vozkarte.repository.*;
 import com.stanica.vozkarte.service.LineService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class LineServiceImpl implements LineService {
@@ -27,7 +35,7 @@ public class LineServiceImpl implements LineService {
     private ScheduleRepository scheduleRepository;
 
     @Autowired
-    private StationRepository stationRepository;
+    private TicketClassRepository ticketClassRepository;
 
     @Autowired
     private LineRepository lineRepository;
@@ -106,4 +114,99 @@ public class LineServiceImpl implements LineService {
 
         lineRepository.save(line);
     }
+
+    @Override
+    public List<KartaPretragaDTO> getFilteredKarte(FilterDTO filterDTO){
+        Specification<Line> specification = LineSpecification.filterByCriteria(filterDTO);
+        Pageable pageable = PageRequest.of(filterDTO.getPageNumber(), filterDTO.getPageSize());
+
+        Page<Line> linesPage = lineRepository.findAll(specification, pageable);
+
+        System.out.println("Pronađene linije: ");
+        linesPage.getContent().forEach(line -> {
+            System.out.println("ID: " + line.getId() + ", StartStation: " + line.getStartStation().getName() +
+                    ", EndStation: " + line.getEndStation().getName() + ", Departure: " + line.getDepartureTime());
+        });
+
+        // Mapiraj linije u KartaPretragaDTO
+        return mapirajLinijeUDTO(linesPage);
+    }
+
+
+    public List<KartaPretragaDTO> mapirajLinijeUDTO(Page<Line> linesPage) {
+        // Dohvati sve tiket klase
+        List<TicketClass> ticketClasses = ticketClassRepository.findAll();
+
+        List<KartaPretragaDTO> kartaPretragaDTOList = new ArrayList<>();
+
+        for (Line line : linesPage) {
+            List<Schedule> schedules = scheduleRepository.findByRoute(line.getRoute());
+
+            KartaPretragaDTO kartaDTO = new KartaPretragaDTO();
+
+            // ID linije
+            kartaDTO.setId(line.getId());
+
+            // Ime voza
+            kartaDTO.setIme_voza(line.getRoute().getName());
+
+            kartaDTO.setPocetna_stanice(line.getStartStation().getName());  // Dodato početna stanica
+            kartaDTO.setKrajna_stanice(line.getEndStation().getName());     // Dodato krajnja stanica
+
+            // Datum polaska i dolaska
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy - HH:mm");
+            kartaDTO.setDatum_polaska(line.getDepartureTime().format(formatter));
+            kartaDTO.setDatum_dolaska(line.getArrivalTime().format(formatter));
+
+            // Putuje - izračunavanje razlike između departureTime i arrivalTime
+            Duration duration = Duration.between(line.getDepartureTime(), line.getArrivalTime());
+            long hours = duration.toHours();
+            long minutes = duration.toMinutes() % 60;
+            kartaDTO.setPutuje(String.format("%02d:%02d", hours, minutes));
+
+            // Cena za 1. i 2. klasu - Računanje cene u zavisnosti od klase
+            for (TicketClass ticketClass : ticketClasses) {
+                if (ticketClass.getName().equals("Prva klasa")) {
+                    double cena1 = line.getDistance() * ticketClass.getPrice();
+                    kartaDTO.setCena1(25 + Math.round(cena1 / 25.0) * 25.0); // Postavljanje cene za 1. razred
+                } else if (ticketClass.getName().equals("Druga klasa")) {
+                    double cena2 = line.getDistance() * ticketClass.getPrice();
+                    kartaDTO.setCena2(25 + Math.round(cena2 / 25.0) * 25.0); // Postavljanje cene za 2. razred
+                }
+            }
+
+            // Rasporedi za trenutnu liniju
+            List<Schedule> relevantSchedules = schedules.stream()
+                    .sorted(Comparator.comparingInt(Schedule::getSequenceNumber)) // Sortiranje po sequenceNumber
+                    .collect(Collectors.toList());
+
+            int maxAvailableSeatsClass1 = Integer.MAX_VALUE;
+            int maxAvailableSeatsClass2 = Integer.MAX_VALUE;
+
+            // Prolazimo kroz rasporede i nalazimo maksimalna slobodna mesta do poslednje stanice
+            for (Schedule schedule : relevantSchedules) {
+                if (schedule.getStation().getId() < line.getStartStation().getId()) {
+                    continue; // Ignoriši rasporede pre trenutne stanice
+                }
+
+                // Na kraju linije, biramo najveći broj slobodnih mesta
+                maxAvailableSeatsClass1 = Math.min(maxAvailableSeatsClass1, schedule.getAvailableSeatsClass1());
+                maxAvailableSeatsClass2 = Math.min(maxAvailableSeatsClass2, schedule.getAvailableSeatsClass2());
+
+                if (schedule.getStation().getId() == line.getEndStation().getId()) {
+                    break; // Prestanite kada dođemo do stanice pre poslednje
+                }
+            }
+
+            // Popunjavamo DTO sa brojem slobodnih mesta
+            kartaDTO.setSlobodna_mesta_1(maxAvailableSeatsClass1);
+            kartaDTO.setSlobodna_mesta_2(maxAvailableSeatsClass2);
+
+            // Dodajemo DTO u listu
+            kartaPretragaDTOList.add(kartaDTO);
+        }
+
+        return kartaPretragaDTOList;
+    }
+
 }

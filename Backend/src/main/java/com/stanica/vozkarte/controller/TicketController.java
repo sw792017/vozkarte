@@ -1,9 +1,11 @@
 package com.stanica.vozkarte.controller;
 
+import com.stanica.vozkarte.dto.FilterDTO;
 import com.stanica.vozkarte.dto.KartaPretragaDTO;
 import com.stanica.vozkarte.dto.TicketDTO;
 import com.stanica.vozkarte.dto.UserDTO;
 
+import com.stanica.vozkarte.service.LineService;
 import com.stanica.vozkarte.service.TicketService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,8 @@ import java.util.List;
 @RequestMapping("/api/ticket")
 public class TicketController {
 
+    private final LineService lineService;
+
     //private TicketService  ticketService;
 /*
     @GetMapping("/getAll")
@@ -29,14 +33,23 @@ public class TicketController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
+
 */
+    @PostMapping("/kartaFilter")
+    public ResponseEntity<List<KartaPretragaDTO>> getFilteredKarte(@RequestBody FilterDTO filterDTO) {
+        // Obrađuje filterDTO koji je stigao iz frontend-a
+        List<KartaPretragaDTO> karte = lineService.getFilteredKarte(filterDTO);
+
+        return ResponseEntity.ok(karte);  // Vraćamo listu karata u odgovoru
+    }
+/*
     // Samo za demonstraciju
     @GetMapping("/kartaPretraga")
     public List<KartaPretragaDTO> getKartaPretragaDTO() {
         // Kreiranje tri unapred definisane vrednosti za kartuPretraga
         KartaPretragaDTO karta1 = new KartaPretragaDTO();
         karta1.setId(1);
-        karta1.setBroj_voza(651);
+        karta1.setIme_voza("voz 651");
         karta1.setDatum_polaska("01.07.2025 - 15:55");
         karta1.setDatum_dolaska("01.07.2025 - 16:38");
         karta1.setPutuje("00:43");
@@ -46,7 +59,7 @@ public class TicketController {
 
         KartaPretragaDTO karta2 = new KartaPretragaDTO();
         karta2.setId(2);
-        karta2.setBroj_voza(2411);
+        karta2.setIme_voza("voz 2411");
         karta2.setDatum_polaska("01.07.2025 - 16:15");
         karta2.setDatum_dolaska("01.07.2025 - 17:13");
         karta2.setPutuje("00:58");
@@ -56,7 +69,7 @@ public class TicketController {
 
         KartaPretragaDTO karta3 = new KartaPretragaDTO();
         karta3.setId(3);
-        karta3.setBroj_voza(551);
+        karta3.setIme_voza("voz 551");
         karta3.setDatum_polaska("01.07.2025 - 16:43");
         karta3.setDatum_dolaska("01.07.2025 - 17:19");
         karta3.setPutuje("00:36");
@@ -69,5 +82,5 @@ public class TicketController {
         // Vraćanje svih tri karte kao listu
         return Arrays.asList(karta1, karta2, karta3);
     }
-
+*/
 }

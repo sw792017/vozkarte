@@ -4,11 +4,11 @@
             <!-- Izbor smera -->
             <div class="col-md-10 row" style="margin:25px 0;padding-left:0;">
                 <label class="radio-inline" for="jedanSmer">
-                    <input type="radio" name="smer" id="jedanSmer" value="1" checked="checked">
+                    <input type="radio" name="smer" id="jedanSmer" value="1" [(ngModel)]="oneWay">
                     Jedan smer
                 </label>
                 <label class="radio-inline" for="povratna">
-                    <input type="radio" name="smer" id="povratna" value="2">
+                    <input type="radio" name="smer" id="povratna" value="2" [(ngModel)]="returnTrip">
                     Povratno putovanje
                 </label>
             </div>
@@ -17,16 +17,15 @@
             <div class="row">
                 <div class="col-md-6">
                     <label class="control-label" for="stanicaod">Stanica OD</label>
-                    <select id="stanicaod" [(ngModel)]="stanicaod" class="form-control">
-                    <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
+                    <select id="stanicaod" [(ngModel)]="startStationId" name="startStationId" class="form-control">
+                        <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
                     </select>
                 </div>
-            <!-- Stanica DO -->
-
+                <!-- Stanica DO -->
                 <div class="col-md-6">
                     <label class="control-label" for="stanicado">Stanica DO</label>
-                    <select id="stanicado" [(ngModel)]="stanicado" class="form-control">
-                    <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
+                    <select id="stanicado" [(ngModel)]="endStationId" name="endStationId" class="form-control">
+                        <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
                     </select>
                 </div>
             </div>
@@ -35,13 +34,13 @@
             <div class="row">
                 <div class="col-md-6">
                     <label class="control-label" for="datumput">Datum putovanja</label>
-                    <input type="date" id="datumput" ng-model="dt" class="form-control">
+                    <input type="date" id="datumput" [(ngModel)]="travelDate" name="travelDate" class="form-control">
                 </div>
-                <div class="col-md-6">
-                    <label class="control-label" for="razred">Razred</label>
-                    <select name="razred" ng-model="razred" class="form-control">
-                        <option value="1">1. razred</option>
-                        <option value="2" selected="selected">2. razred</option>
+                <div class="class-selector">
+                    <label for="classSelect">Izaberite klasu:</label>
+                    <select id="classSelect" [(ngModel)]="selectedClass" (change)="onClassChange(selectedClass)">
+                        <option value="prva">Prva klasa</option>
+                        <option value="druga">Druga klasa</option>
                     </select>
                 </div>
             </div>
@@ -51,7 +50,7 @@
                 <div class="col-md-12">
                     <label class="col-md-6 control-label" for="brput">Broj Putnika</label>
                     <div class="col-md-2">
-                        <input id="brput" value="1" name="brput" type="number" min="1" max="5" class="form-control" ng-pattern="/^[0-5]$/">
+                        <input id="brput" [(ngModel)]="numberOfPassengers" name="numberOfPassengers" type="number" min="1" max="5" class="form-control" ng-pattern="/^[0-5]$/">
                     </div>
                 </div>
             </div>
@@ -59,7 +58,7 @@
             <!-- Dugme za pretragu -->
             <div class="row">
                 <div class="col-md-12" style="margin-top:15px;">
-                    <div id="btntrazi" class="btn btn-sv pull-right" ng-disabled="(stanicaod=='' || stanicado=='')">
+                    <div id="btntrazi" class="btn btn-sv pull-right" (click)="searchTickets()">
                         TRAŽI
                     </div>
                 </div>
@@ -71,33 +70,43 @@
 <div class="karta-list">
   <h2>Lista karata</h2>
   <table class="table">
-  <thead>
-    <tr>
-      <th>Broj voza</th>
-      <th>Datum i vreme polaska</th>
-      <th>Datum i vreme dolaska</th>
-      <th>Putuje</th>
-      <th>Cena</th>
-      <th>Slobodna mesta Razred 2</th>
-      <th>Slobodna mesta Razred 1</th>
-      <th>Akcija</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let karta of karte">
-      <td>{{ karta.broj_voza }}</td>
-      <td>{{ karta.datum_polaska }}</td>
-      <td>{{ karta.datum_dolaska }}</td>
-      <td>{{ karta.putuje }}</td>
-      <td>{{ karta.cena }}.00 RSD</td>
-      <td>{{ karta.slobodna_mesta_2 }}</td>
-      <td>{{ karta.slobodna_mesta_1 }}</td>
-      <td>
-        <button class="btn btn-primary" (click)="checkout(karta)">Kupite kartu</button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    <thead>
+      <tr>
+        <th>Voz</th>
+        <th>Pocetna Stanica</th>
+        <th>Krajnja Stanica</th>
+        <th>Datum i vreme polaska</th>
+        <th>Datum i vreme dolaska</th>
+        <th>Putuje</th>
+        <th>Cena 1. klasa</th>
+        <th>Cena 2. klasa</th>
+        <th>Slobodna mesta Razred 2</th>
+        <th>Slobodna mesta Razred 1</th>
+        <th>Akcija</th>
+      </tr>
+    </thead>
+    <tbody *ngIf="karte && karte.length > 0">
+        <tr *ngFor="let karta of karte">
+            <td>{{ karta.ime_voza }}</td>
+            <td>{{ karta.pocetna_stanice }}</td>
+            <td>{{ karta.krajna_stanice }}</td>
+            <td>{{ karta.datum_polaska }}</td>
+            <td>{{ karta.datum_dolaska }}</td>
+            <td>{{ karta.putuje }}</td>
+            <td>{{ karta.cena1 }} RSD</td>
+            <td>{{ karta.cena2 }} RSD</td>
+            <td>{{ karta.slobodna_mesta_2 }}</td>
+            <td>{{ karta.slobodna_mesta_1 }}</td>
+            
+            <td>
+            <button class="btn btn-primary" (click)="checkout(karta)">Kupite kartu</button>
+            </td>
+        </tr>
+    </tbody>
+        <tr *ngIf="karte && karte.length === 0">
+            <td colspan="11" class="text-center">Nema dostupnih karata za ove parametre.</td>
+        </tr>
+  </table>
 
   <!-- Paginacija -->
   <div class="pagination">

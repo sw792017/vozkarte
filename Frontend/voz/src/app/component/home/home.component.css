@@ -904,3 +904,83 @@ cursor:pointer;
 .izaberipov.sakrij{
     display: none;
 }
+
+/* Osnovni stil za tabelu */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+/* Stil za zaglavlja tabele */
+th {
+  background-color: #4CAF50;
+  color: white;
+  text-align: left;
+  padding: 12px 15px;
+  font-size: 16px;
+}
+
+/* Stil za ćelije tabele */
+td {
+  background-color: #f9f9f9;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover efekat za redove */
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Stil za redove tabele koji nisu zaglavlja */
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Stil za prvi red sa različitim izgledom */
+thead {
+  background-color: #333;
+  color: white;
+}
+
+/* Dodaj bordere samo donjim ivicama */
+td, th {
+  border-bottom: 1px solid #ddd;
+}
+
+/* Dodavanje sjenke za celu tabelu */
+table {
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Stil za pagination (ako postoji) */
+.pagination {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.pagination button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 5px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+.pagination button:hover {
+  background-color: #45a049;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
