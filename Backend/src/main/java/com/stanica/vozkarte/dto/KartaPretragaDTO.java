@@ -1,6 +1,6 @@
-package com.stanica.vozkarte.entity;
+package com.stanica.vozkarte.dto;
 
-public class KartaPretraga {
+public class KartaPretragaDTO {
     private long id;
     private int broj_voza;
     private String datum_polaska;

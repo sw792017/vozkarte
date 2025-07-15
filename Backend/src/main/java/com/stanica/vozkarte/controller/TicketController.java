@@ -1,8 +1,9 @@
 package com.stanica.vozkarte.controller;
 
+import com.stanica.vozkarte.dto.KartaPretragaDTO;
 import com.stanica.vozkarte.dto.TicketDTO;
 import com.stanica.vozkarte.dto.UserDTO;
-import com.stanica.vozkarte.entity.KartaPretraga;
+
 import com.stanica.vozkarte.service.TicketService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -31,9 +32,9 @@ public class TicketController {
 */
     // Samo za demonstraciju
     @GetMapping("/kartaPretraga")
-    public List<KartaPretraga> getKartaPretraga() {
+    public List<KartaPretragaDTO> getKartaPretragaDTO() {
         // Kreiranje tri unapred definisane vrednosti za kartuPretraga
-        KartaPretraga karta1 = new KartaPretraga();
+        KartaPretragaDTO karta1 = new KartaPretragaDTO();
         karta1.setId(1);
         karta1.setBroj_voza(651);
         karta1.setDatum_polaska("01.07.2025 - 15:55");
@@ -43,7 +44,7 @@ public class TicketController {
         karta1.setSlobodna_mesta_2(161);
         karta1.setSlobodna_mesta_1(24);
 
-        KartaPretraga karta2 = new KartaPretraga();
+        KartaPretragaDTO karta2 = new KartaPretragaDTO();
         karta2.setId(2);
         karta2.setBroj_voza(2411);
         karta2.setDatum_polaska("01.07.2025 - 16:15");
@@ -53,7 +54,7 @@ public class TicketController {
         karta2.setSlobodna_mesta_2(181);
         karta2.setSlobodna_mesta_1(23);
 
-        KartaPretraga karta3 = new KartaPretraga();
+        KartaPretragaDTO karta3 = new KartaPretragaDTO();
         karta3.setId(3);
         karta3.setBroj_voza(551);
         karta3.setDatum_polaska("01.07.2025 - 16:43");
