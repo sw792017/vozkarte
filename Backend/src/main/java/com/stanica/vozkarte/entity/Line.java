@@ -36,4 +36,6 @@ public class Line {
 
     @Column(nullable = false)
     private LocalDateTime arrivalTime;
+
+    private double distance;
 }

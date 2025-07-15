@@ -18,6 +18,6 @@ public class GetLineDTO {
     private String endStationName;
     private LocalDateTime departureTime;
     private LocalDateTime arrivalTime;
-
+    private double distance;
     // Getteri i setteri
 }

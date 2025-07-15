@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { KartaService } from 'src/app/service/karta.service';
+import { StationService } from 'src/app/service/station.service';
 
 @Component({
   selector: 'app-home',
@@ -15,10 +16,28 @@ export class HomeComponent implements OnInit {
   pageSize: number = 10;    // Broj karata po stranici
   totalKarte: number = 0;   // Ukupan broj karata
 
-  constructor(private kartaService: KartaService, private router: Router) { }
+  stations: any[] = []; // Lista stanica
+  stanicaod: number | null = null; // Trenutno selektovana stanica OD
+  stanicado: number | null = null; // Trenutno selektovana stanica DO
+
+  constructor(private kartaService: KartaService, private router: Router, private stationService:StationService) { }
 
   ngOnInit(): void {
     this.loadKarte(this.currentPage);  // Učitaj karte na početnoj stranici
+    this.loadStations();
+  }
+
+  loadStations(): void {
+    this.stationService.getAllStations().subscribe(
+      (response) => {
+        this.stations = response;  // Postavljamo stanice iz backend odgovora
+        console.log('Podaci o stanicama:', this.stations);  // Proveri podatke u konzoli
+
+      },
+      (error) => {
+        console.error('Greška pri učitavanju stanica', error);  // Logovanje greške ako nešto pođe po zlu
+      }
+    );
   }
 
   loadKarte(page: number): void {

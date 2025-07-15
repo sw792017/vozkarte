@@ -17,4 +17,5 @@ public class LineDTO {
     private String krajnaStanica;
     private LocalDateTime vremeKretanja;
     private LocalDateTime vremeDolaska;
+    private double razdaljina;
 }

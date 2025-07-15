@@ -17,24 +17,16 @@
             <div class="row">
                 <div class="col-md-6">
                     <label class="control-label" for="stanicaod">Stanica OD</label>
-                    <select id="stanicaod" ng-model="stanicaod" class="form-control">
-                        <option value="">Izaberite stanicu</option>
-                        <option value="Subotica">Subotica</option>
-                        <option value="Novi Sad">Novi Sad</option>
-                        <option value="Beograd">Beograd</option>
-                        <option value="Niš">Niš</option>
+                    <select id="stanicaod" [(ngModel)]="stanicaod" class="form-control">
+                    <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
                     </select>
                 </div>
+            <!-- Stanica DO -->
 
-                <!-- Stanica DO -->
                 <div class="col-md-6">
                     <label class="control-label" for="stanicado">Stanica DO</label>
-                    <select id="stanicado" ng-model="stanicado" class="form-control">
-                        <option value="">Izaberite stanicu</option>
-                        <option value="Subotica">Subotica</option>
-                        <option value="Novi Sad">Novi Sad</option>
-                        <option value="Beograd">Beograd</option>
-                        <option value="Niš">Niš</option>
+                    <select id="stanicado" [(ngModel)]="stanicado" class="form-control">
+                    <option *ngFor="let station of stations" [value]="station.id">{{ station.name }}</option>
                     </select>
                 </div>
             </div>

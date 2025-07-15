@@ -81,6 +81,14 @@ public class LineServiceImpl implements LineService {
             }
         }
 
+        double distance = 0;
+        for (Schedule s : schedules) {
+            if (s.getSequenceNumber() >= startSchedule.getSequenceNumber() &&
+                    s.getSequenceNumber() < endSchedule.getSequenceNumber()) {
+                distance += s.getDistance();
+            }
+        }
+
         Optional<Line> existingLine = lineRepository.findByRouteAndStartStationAndEndStation(
                 route, startSchedule.getStation(), endSchedule.getStation());
 
@@ -94,6 +102,7 @@ public class LineServiceImpl implements LineService {
         line.setEndStation(endSchedule.getStation());
         line.setDepartureTime(startTime);
         line.setArrivalTime(arrivalTime);
+        line.setDistance(distance);
 
         lineRepository.save(line);
     }
