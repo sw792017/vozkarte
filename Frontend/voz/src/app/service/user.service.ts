@@ -22,6 +22,15 @@ export class UserService {
     return this.http.get<UserDTO>(`${this.apiUrl}/getMe`, { headers });
   }
 
+  getUserDataSafe(): Observable<UserDTO> {
+    const token = sessionStorage.getItem('token');
+    //console.log(token);
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    //console.log(headers);
+    // Slanje GET zahteva sa Authorization headerom
+    return this.http.get<UserDTO>(`${this.apiUrl}/getMeSafe`, { headers });
+  }
+
   getUserDataById(userId: number): Observable<UserDTO> {
     const token = sessionStorage.getItem('token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);

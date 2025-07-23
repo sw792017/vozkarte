@@ -23,6 +23,7 @@ import { DodajStanicuComponent } from './component/dodaj-stanicu/dodaj-stanicu.c
 import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.component';
 import { RouteListComponent } from './component/route-list/route-list.component';
 import { PogledajRutuComponent } from './component/pogledaj-rutu/pogledaj-rutu.component';
+import { DodatniPodaciOKartiComponent } from './component/dodatni-podaci-o-karti/dodatni-podaci-o-karti.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,8 @@ import { PogledajRutuComponent } from './component/pogledaj-rutu/pogledaj-rutu.c
     DodajStanicuComponent,
     NapraviRutuComponent,
     RouteListComponent,
-    PogledajRutuComponent
+    PogledajRutuComponent,
+    DodatniPodaciOKartiComponent
   ],
   imports: [
     BrowserModule,

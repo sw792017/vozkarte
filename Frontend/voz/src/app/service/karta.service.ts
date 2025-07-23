@@ -3,6 +3,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { loadStripe } from '@stripe/stripe-js';
 import { FilterDTO } from '../model/filter-dto';
+import { TicketBasicInfoDTO } from '../model/ticket-basic-info';
+import { DodatniPodaciDTO } from '../model/dodatni-podaci-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -29,6 +31,23 @@ export class KartaService {
 
     // Slanje POST zahteva sa filterDTO podacima kao telom
     return this.http.post<any>(`${this.apiUrl}/kartaFilter`, filterDTO, { headers: headers });
+  }
+
+  osnovneInformacije(ticketBasicInfoDTO: TicketBasicInfoDTO) {
+    console.log(sessionStorage.getItem('token'));
+    if(sessionStorage.getItem('token')){
+      console.log("Ulogovan pzoiv");
+      const token = sessionStorage.getItem('token');
+      const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+      return this.http.post<any>(`${this.apiUrl}/osnovniPodaciUlogovan`, ticketBasicInfoDTO, { headers });
+    }else{
+      console.log("Izlogovan pzoiv");
+      return this.http.post<any>(`${this.apiUrl}/osnovniPodaci`, ticketBasicInfoDTO);
+    }
+  }
+
+  dodajPodatkeOKorisniku(podaci: DodatniPodaciDTO): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/dodajPodatkeOKorisniku`, podaci);
   }
 
   async kupi(body: any) {

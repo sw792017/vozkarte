@@ -11,6 +11,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class KartaPretragaDTO {
     private long id;
+    public Long Ruta;
     private String pocetna_stanice;
     private String krajna_stanice;
     private String ime_voza;

@@ -12,4 +12,7 @@ public class ProductRequestDTO {
     private Long quantity;
     private String name;
     private String currency;
+    private String email;
+    private Long ticketId;
+    private Long ticketClass;
 }

@@ -1,5 +1,6 @@
 export interface kartaPretraga {
     id: number;
+    ruta: number;
     ime_voza: string;
     datum_polaska: string;
     datum_dolaska: string;

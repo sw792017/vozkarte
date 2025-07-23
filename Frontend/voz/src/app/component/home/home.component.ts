@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FilterDTO } from 'src/app/model/filter-dto';
 import { kartaPretraga } from 'src/app/model/karta-pretraga';
+import { TicketBasicInfoDTO } from 'src/app/model/ticket-basic-info';
+import { AuthService } from 'src/app/service/auth.service';
 import { KartaService } from 'src/app/service/karta.service';
 import { StationService } from 'src/app/service/station.service';
 
@@ -22,8 +24,7 @@ export class HomeComponent implements OnInit {
   startStationId: number | null = null; // Trenutno selektovana stanica OD
   endStationId: number | null = null; // Trenutno selektovana stanica DO
   travelDate: string | null = null; // Datum putovanja
-  oneWay: boolean = true; // Da li je jedan smer
-  returnTrip: boolean = false; // Da li je povratno putovanje
+  oneWay: number = 1;
   classType: number = 2; // Razred
   numberOfPassengers: number = 1; // Broj putnika
   selectedClass: 'prva' | 'druga' = 'prva';  // Odabrana klasa (početno postavljena na 'prva')
@@ -31,6 +32,9 @@ export class HomeComponent implements OnInit {
   constructor(private kartaService: KartaService, private router: Router, private stationService:StationService) { }
 
   ngOnInit(): void {
+    this.oneWay = 1;
+    console.log('oneWay:', this.oneWay === 1 ? true : false);
+    this.selectedClass = 'druga';  // Druga klasa podrazumevano
     this.loadStations();
   }
 
@@ -44,6 +48,15 @@ export class HomeComponent implements OnInit {
         console.error('Greška pri učitavanju stanica', error);  // Logovanje greške ako nešto pođe po zlu
       }
     );
+  }
+
+  getRouteColor(ruta: number): string {
+    // Jednostavan heš u pastelnu boju (r,g,b od 180 do 230)
+    const base = 180;
+    const r = (ruta * 67) % 50 + base;
+    const g = (ruta * 97) % 50 + base;
+    const b = (ruta * 37) % 50 + base;
+    return `rgb(${r}, ${g}, ${b})`;
   }
 
   // Kreiranje FilterDTO objekta i slanje na backend
@@ -99,14 +112,46 @@ export class HomeComponent implements OnInit {
   }
 
   checkout(karta: any): void {
-    const body = {
+    const body: TicketBasicInfoDTO = {
+      lineId: karta.id,  // Broj voza kao ID linije
+      oneWay: this.oneWay === 1 ? true : false,  // Da li je povratna karta
+      ticketClass: this.selectedClass === 'prva' ? 1 : 2,  // Klasa (1 za prvu, 2 za drugu)
+      numberOfPassengers: this.numberOfPassengers  // Broj putnika
+    };
+    console.log('Podaci za slanje:', body);
+    if (this.numberOfPassengers <= 0 || this.numberOfPassengers > 5) {
+      alert('Broj putnika mora biti između 1 i 5.');
+      return;
+    }
+
+    if (!this.selectedClass || !this.oneWay) {
+      alert('Morate uneti sve informacije.');
+      return;
+    }
+
+    this.kartaService.osnovneInformacije(body).subscribe(
+      response => {
+        console.log('Odgovor API-ja:', response);
+        // Pretpostavljam da response sadrži property 'ticketId'
+        const ticketId = response.ticketId;
+        console.log(`/dodatniPodaci/${ticketId}`);
+        // Preusmeri na stranu za unos dodatnih podataka sa ID-jem u URL-u
+        window.location.href = `/dodatniPodaci/${ticketId}`;
+      },
+      error => {
+        console.error('Greška:', error);
+        alert('Došlo je do greške prilikom kreiranja tiketa.');
+      }
+    );
+      
+    /*const body = {
       amount: karta.cena,
       quantity: 1,
       currency: 'RSD',
       name: 'Voz karta ' + karta.broj_voza
     };
 
-    this.kartaService.kupi(body);
-}
+    this.kartaService.kupi(body);*/
+  }
 
 }

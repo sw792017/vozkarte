@@ -1,12 +1,14 @@
 package com.stanica.vozkarte.controller;
 
-import com.stanica.vozkarte.dto.FilterDTO;
-import com.stanica.vozkarte.dto.KartaPretragaDTO;
-import com.stanica.vozkarte.dto.TicketDTO;
-import com.stanica.vozkarte.dto.UserDTO;
+import com.stanica.vozkarte.dto.*;
 
+import com.stanica.vozkarte.entity.Ticket;
+import com.stanica.vozkarte.entity.User;
 import com.stanica.vozkarte.service.LineService;
 import com.stanica.vozkarte.service.TicketService;
+import com.stanica.vozkarte.service.UserService;
+import com.stanica.vozkarte.service.impl.StripeServiceImpl;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -14,7 +16,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @AllArgsConstructor
 @RestController
@@ -22,6 +26,9 @@ import java.util.List;
 public class TicketController {
 
     private final LineService lineService;
+    private final UserService userService;
+    private final TicketService ticketService;
+    private final StripeServiceImpl stripeService;
 
     //private TicketService  ticketService;
 /*
@@ -42,6 +49,78 @@ public class TicketController {
         Page<KartaPretragaDTO> karte = lineService.getFilteredKarte(filterDTO);
 
         return ResponseEntity.ok(karte);  // Vraćamo listu karata u odgovoru
+    }
+
+
+    @PostMapping("/osnovniPodaci")//Prvi korak pri pravljenju karte
+    public ResponseEntity<?> osnovniPodaci(@RequestBody TicketBasicInfoDTO ticketBasicInfoDTO) {
+        try{
+            KartaPretragaDTO karta = lineService.getKartaPretragaDtoFromLinijaId(ticketBasicInfoDTO.getLineId());
+            Ticket ticket = ticketService.napraviSaOsnovnimPodacia(ticketBasicInfoDTO, karta, null);
+            Long savedTicketId = ticketService.saveTicket(ticket);
+            Map<String, Object> responseBody = new HashMap<>();
+            responseBody.put("ticketId", savedTicketId);
+            return ResponseEntity.ok(responseBody);
+        } catch (Exception e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    @PostMapping("/osnovniPodaciUlogovan")//Prvi korak pri pravljenju karte
+    public ResponseEntity<?> osnovniPodaciUlogovan(@RequestBody TicketBasicInfoDTO ticketBasicInfoDTO, HttpServletRequest request) {
+        try {
+            User user = userService.getMe(request);
+            KartaPretragaDTO karta = lineService.getKartaPretragaDtoFromLinijaId(ticketBasicInfoDTO.getLineId());
+            Ticket ticket = ticketService.napraviSaOsnovnimPodacia(ticketBasicInfoDTO, karta, user);
+            Long savedTicketId = ticketService.saveTicket(ticket);
+            Map<String, Object> responseBody = new HashMap<>();
+            responseBody.put("ticketId", savedTicketId);
+            return ResponseEntity.ok(responseBody);
+        } catch (Exception e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    @PostMapping("/dodajPodatkeOKorisniku")//Drugi korak pri pravljenju karte
+    public ResponseEntity<?> dodajPodatkeOKorisniku(@RequestBody DodatniPodaciDTO dodatniPodaciDTO) {
+        try {
+            Ticket ticket = ticketService.dodajInfomracijeKorisnika(dodatniPodaciDTO);
+
+            ProductRequestDTO productRequest = new ProductRequestDTO();
+            productRequest.setAmount((long) ticket.getPrice()); // ili kako već dohvataš cenu
+            productRequest.setQuantity((long) ticket.getNumberOfPassengers());
+            productRequest.setCurrency("RSD");
+            productRequest.setName(ticket.getFirstName() + " " + ticket.getLastName());
+            productRequest.setEmail(ticket.getEmail());
+            productRequest.setTicketId(ticket.getId());
+            productRequest.setTicketClass(ticket.getTicketClass().getId());
+
+            StripeResponse stripeResponse = stripeService.chekoutProduct(productRequest);
+
+            return ResponseEntity.ok(stripeResponse);
+            /*Map<String, Object> responseBody = new HashMap<>();
+            responseBody.put("ticketId", ticket.getId());
+            return ResponseEntity.ok(responseBody);*/
+        } catch (Exception e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    @GetMapping("/session/{sessionId}")
+    public ResponseEntity<Map<String, Object>> getSessionDetails(@PathVariable String sessionId) throws Exception {
+        Map<String, Object> sessionDetails = stripeService.getSessionDetails(sessionId);
+        Long ticketId = Long.parseLong((String) sessionDetails.get("ticketId"));
+        int numberOfPassengers = Math.toIntExact((Long) sessionDetails.get("quantity"));
+        Long ticketClass = Long.parseLong((String) sessionDetails.get("classId"));
+
+        ticketService.oznaciKartuKaoKupljenu(ticketId, sessionId, numberOfPassengers, ticketClass);
+        return ResponseEntity.ok(sessionDetails);
     }
 /*
     // Samo za demonstraciju

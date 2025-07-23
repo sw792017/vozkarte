@@ -24,7 +24,7 @@ export class SuccessComponent implements OnInit {
 
       if (this.sessionId) {
         // Pozovi backend da dobiješ detalje sesije
-        this.http.get<any>(`http://localhost:8080/api/stripe/session/${this.sessionId}`).subscribe({
+        this.http.get<any>(`http://localhost:8080/api/ticket/session/${this.sessionId}`).subscribe({
           next: data => {
             this.productName = data.name;
             this.amount = data.amount_total / 100; // Stripe amount je u centima

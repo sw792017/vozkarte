@@ -117,6 +117,85 @@ public class LineServiceImpl implements LineService {
     }
 
     @Override
+    public KartaPretragaDTO getKartaPretragaDtoFromLinijaId(Long lineId){
+        Optional<Line> line = lineRepository.findById(lineId);
+        return line.map(this::mapirajLinijuUDTO).orElse(null);
+    }
+
+    public KartaPretragaDTO mapirajLinijuUDTO(Line line) {
+        // Dohvati sve tiket klase
+        List<TicketClass> ticketClasses = ticketClassRepository.findAll();
+
+
+
+        List<Schedule> schedules = scheduleRepository.findByRoute(line.getRoute());
+
+        KartaPretragaDTO kartaDTO = new KartaPretragaDTO();
+
+        // ID linije
+        kartaDTO.setId(line.getId());
+
+        kartaDTO.setRuta(line.getRoute().getId());
+
+        // Ime voza
+        kartaDTO.setIme_voza(line.getRoute().getTrain().getName());
+
+        kartaDTO.setPocetna_stanice(line.getStartStation().getName());  // Dodato početna stanica
+        kartaDTO.setKrajna_stanice(line.getEndStation().getName());     // Dodato krajnja stanica
+
+        // Datum polaska i dolaska
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy - HH:mm");
+        kartaDTO.setDatum_polaska(line.getDepartureTime().format(formatter));
+        kartaDTO.setDatum_dolaska(line.getArrivalTime().format(formatter));
+
+        // Putuje - izračunavanje razlike između departureTime i arrivalTime
+        Duration duration = Duration.between(line.getDepartureTime(), line.getArrivalTime());
+        long hours = duration.toHours();
+        long minutes = duration.toMinutes() % 60;
+        kartaDTO.setPutuje(String.format("%02d:%02d", hours, minutes));
+
+        // Cena za 1. i 2. klasu - Računanje cene u zavisnosti od klase
+        for (TicketClass ticketClass : ticketClasses) {
+            if (ticketClass.getName().equals("Prva klasa")) {
+                double cena1 = line.getDistance() * ticketClass.getPrice();
+                kartaDTO.setCena1(25 + Math.round(cena1 / 25.0) * 25.0); // Postavljanje cene za 1. razred
+            } else if (ticketClass.getName().equals("Druga klasa")) {
+                double cena2 = line.getDistance() * ticketClass.getPrice();
+                kartaDTO.setCena2(25 + Math.round(cena2 / 25.0) * 25.0); // Postavljanje cene za 2. razred
+            }
+        }
+
+        // Rasporedi za trenutnu liniju
+        List<Schedule> relevantSchedules = schedules.stream()
+                .sorted(Comparator.comparingInt(Schedule::getSequenceNumber)) // Sortiranje po sequenceNumber
+                .collect(Collectors.toList());
+
+        int maxAvailableSeatsClass1 = Integer.MAX_VALUE;
+        int maxAvailableSeatsClass2 = Integer.MAX_VALUE;
+
+        // Prolazimo kroz rasporede i nalazimo maksimalna slobodna mesta do poslednje stanice
+        for (Schedule schedule : relevantSchedules) {
+            if (schedule.getStation().getId() < line.getStartStation().getId()) {
+                continue; // Ignoriši rasporede pre trenutne stanice
+            }
+
+            // Na kraju linije, biramo najveći broj slobodnih mesta
+            maxAvailableSeatsClass1 = Math.min(maxAvailableSeatsClass1, schedule.getAvailableSeatsClass1());
+            maxAvailableSeatsClass2 = Math.min(maxAvailableSeatsClass2, schedule.getAvailableSeatsClass2());
+
+            if (schedule.getStation().getId() == line.getEndStation().getId()) {
+                break; // Prestanite kada dođemo do stanice pre poslednje
+            }
+        }
+
+        // Popunjavamo DTO sa brojem slobodnih mesta
+        kartaDTO.setSlobodna_mesta_1(maxAvailableSeatsClass1);
+        kartaDTO.setSlobodna_mesta_2(maxAvailableSeatsClass2);
+
+        return kartaDTO;
+    }
+
+    @Override
     public Page<KartaPretragaDTO> getFilteredKarte(FilterDTO filterDTO){
         Specification<Line> specification = LineSpecification.filterByCriteria(filterDTO);
         Pageable pageable = PageRequest.of(filterDTO.getPageNumber(), filterDTO.getPageSize());
@@ -148,8 +227,10 @@ public class LineServiceImpl implements LineService {
             // ID linije
             kartaDTO.setId(line.getId());
 
+            kartaDTO.setRuta(line.getRoute().getId());
+
             // Ime voza
-            kartaDTO.setIme_voza(line.getRoute().getName());
+            kartaDTO.setIme_voza(line.getRoute().getTrain().getName());
 
             kartaDTO.setPocetna_stanice(line.getStartStation().getName());  // Dodato početna stanica
             kartaDTO.setKrajna_stanice(line.getEndStation().getName());     // Dodato krajnja stanica
@@ -177,12 +258,36 @@ public class LineServiceImpl implements LineService {
             }
 
             // Rasporedi za trenutnu liniju
+            int startSeq = schedules.stream()
+                    .filter(s -> s.getStation().getId().equals(line.getStartStation().getId()))
+                    .findFirst()
+                    .map(Schedule::getSequenceNumber)
+                    .orElseThrow(() -> new RuntimeException("Start station not found in schedule"));
+
+            int endSeq = schedules.stream()
+                    .filter(s -> s.getStation().getId().equals(line.getEndStation().getId()))
+                    .findFirst()
+                    .map(Schedule::getSequenceNumber)
+                    .orElseThrow(() -> new RuntimeException("End station not found in schedule"));
+
+            // Rasporedi koje treba proveriti – samo oni između startSeq i endSeq (ne uključuje endSeq)
             List<Schedule> relevantSchedules = schedules.stream()
-                    .sorted(Comparator.comparingInt(Schedule::getSequenceNumber)) // Sortiranje po sequenceNumber
+                    .filter(s -> {
+                        int seq = s.getSequenceNumber();
+                        return seq >= startSeq && seq < endSeq;
+                    })
                     .collect(Collectors.toList());
 
-            int maxAvailableSeatsClass1 = Integer.MAX_VALUE;
-            int maxAvailableSeatsClass2 = Integer.MAX_VALUE;
+            // Izračunaj minimalan broj slobodnih mesta
+            int maxAvailableSeatsClass1 = relevantSchedules.stream()
+                    .mapToInt(Schedule::getAvailableSeatsClass1)
+                    .min()
+                    .orElse(0);
+
+            int maxAvailableSeatsClass2 = relevantSchedules.stream()
+                    .mapToInt(Schedule::getAvailableSeatsClass2)
+                    .min()
+                    .orElse(0);
 
             // Prolazimo kroz rasporede i nalazimo maksimalna slobodna mesta do poslednje stanice
             for (Schedule schedule : relevantSchedules) {
@@ -215,10 +320,11 @@ public class LineServiceImpl implements LineService {
         Pageable pageable = linesPage.getPageable();
 
         // Ukupan broj elemenata koji se slažu sa filterom
-        long totalElements =linesPage.getTotalElements();
+        long totalElements = linesPage.getTotalElements();
 
         // Kreiraj Page koristeći PageImpl, koji prima listu, pageable i ukupni broj elemenata
         return new PageImpl<>(list, pageable, totalElements);
     }
+
 
 }

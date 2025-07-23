@@ -11,4 +11,6 @@ public interface LineService {
     void addLine(AddLineRequestDTO dto);
 
     Page<KartaPretragaDTO> getFilteredKarte(FilterDTO filterDTO);
+
+    KartaPretragaDTO getKartaPretragaDtoFromLinijaId(Long lineId);
 }

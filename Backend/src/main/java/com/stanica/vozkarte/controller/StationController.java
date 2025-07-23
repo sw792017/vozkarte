@@ -59,7 +59,6 @@ public class StationController {
         }
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/getStations")
     public ResponseEntity<?> getAllStations() {
         List<StationDTO> stations = stationService.getAllStations();

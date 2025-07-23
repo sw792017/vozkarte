@@ -46,10 +46,10 @@ export class StationService {
   }
 
   getAllStations(): Observable<any> {
-    const token = sessionStorage.getItem('token');  // Uzima JWT token iz sessionStorage
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    //const token = sessionStorage.getItem('token');  // Uzima JWT token iz sessionStorage
+    //const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-    return this.http.get<any>(`${this.apiUrl}/getStations`, { headers });
+    return this.http.get<any>(`${this.apiUrl}/getStations`);//, { headers });
   }
 
   addRoute(routeDTO: RouteDTO): Observable<any> {

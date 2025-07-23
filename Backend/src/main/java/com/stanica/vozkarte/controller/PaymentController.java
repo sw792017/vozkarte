@@ -26,7 +26,7 @@ public class PaymentController {
         this.stripeService = stripeService;
     }
 
-    @PostMapping("checkout")
+    @PostMapping("/checkout")
     public ResponseEntity<StripeResponse> createCheckoutSession(@RequestBody ProductRequestDTO productRequest) throws Exception {
         StripeResponse stripeResponse = stripeService.chekoutProduct(productRequest);
         return ResponseEntity.status(HttpStatus.OK).body(stripeResponse);

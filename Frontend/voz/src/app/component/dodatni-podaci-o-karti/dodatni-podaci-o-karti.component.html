@@ -1,0 +1,19 @@
+<h2>Unesite dodatne podatke</h2>
+<form (ngSubmit)="submit()">
+  <label>Ime:</label>
+  <input [(ngModel)]="podaci.firstName" name="firstName" required />
+
+  <label>Prezime:</label>
+  <input [(ngModel)]="podaci.lastName" name="lastName" required />
+
+  <label>Datum rođenja:</label>
+  <input [(ngModel)]="podaci.birthDate" name="birthDate" type="date" required />
+
+  <label>Email:</label>
+  <input [(ngModel)]="podaci.email" name="email" type="email" required />
+
+  <label>Telefon:</label>
+  <input [(ngModel)]="podaci.phone" name="phone" required />
+
+  <button type="submit">Pošalji</button>
+</form>

@@ -3,14 +3,11 @@
         <fieldset>
             <!-- Izbor smera -->
             <div class="col-md-10 row" style="margin:25px 0;padding-left:0;">
-                <label class="radio-inline" for="jedanSmer">
-                    <input type="radio" name="smer" id="jedanSmer" value="1" [(ngModel)]="oneWay">
-                    Jedan smer
-                </label>
-                <label class="radio-inline" for="povratna">
-                    <input type="radio" name="smer" id="povratna" value="2" [(ngModel)]="returnTrip">
-                    Povratno putovanje
-                </label>
+                <label for="smer" class="control-label">Odaberite smer:</label>
+                <select id="smer" name="smer" [(ngModel)]="oneWay" class="form-control">
+                    <option value="1">Jedan smer</option>
+                    <option value="2">Povratno putovanje</option>
+                </select>
             </div>
 
             <!-- Stanica OD -->
@@ -38,7 +35,7 @@
                 </div>
                 <div class="class-selector">
                     <label for="classSelect">Izaberite klasu:</label>
-                    <select id="classSelect" [(ngModel)]="selectedClass" (change)="onClassChange(selectedClass)">
+                    <select id="classSelect" name="class" [(ngModel)]="selectedClass" (change)="onClassChange(selectedClass)">
                         <option value="prva">Prva klasa</option>
                         <option value="druga">Druga klasa</option>
                     </select>
@@ -75,28 +72,23 @@
         <th>Voz</th>
         <th>Pocetna Stanica</th>
         <th>Krajnja Stanica</th>
-        <th>Datum i vreme polaska</th>
-        <th>Datum i vreme dolaska</th>
-        <th>Putuje</th>
-        <th>Cena 1. klasa</th>
-        <th>Cena 2. klasa</th>
-        <th>Slobodna mesta Razred 2</th>
-        <th>Slobodna mesta Razred 1</th>
+        <th>Vreme polaska</th>
+        <th>Vreme dolaska</th>
+        <th>Duzina puta</th>
+        <th>Cena</th>
+        <th>Slobodna mesta</th>
         <th>Akcija</th>
       </tr>
     </thead>
     <tbody *ngIf="karte && karte.length > 0">
-        <tr *ngFor="let karta of karte">
-            <td>{{ karta.ime_voza }}</td>
+        <tr *ngFor="let karta of karte" [ngStyle]="{ 'background-color': getRouteColor(karta.ruta) }">            <td>{{ karta.ime_voza }}</td>
             <td>{{ karta.pocetna_stanice }}</td>
             <td>{{ karta.krajna_stanice }}</td>
             <td>{{ karta.datum_polaska }}</td>
             <td>{{ karta.datum_dolaska }}</td>
             <td>{{ karta.putuje }}</td>
-            <td>{{ karta.cena1 }} RSD</td>
-            <td>{{ karta.cena2 }} RSD</td>
-            <td>{{ karta.slobodna_mesta_2 }}</td>
-            <td>{{ karta.slobodna_mesta_1 }}</td>
+            <td>I Klasa: {{ karta.cena1 }} RSD&nbsp;&nbsp;&nbsp;&nbsp;II Klasa: {{ karta.cena2 }} RSD</td>
+            <td>I Klasa: {{ karta.slobodna_mesta_1 }}&nbsp;&nbsp;&nbsp;&nbsp;II Klasa: {{ karta.slobodna_mesta_2 }}</td>
             
             <td>
             <button class="btn btn-primary" (click)="checkout(karta)">Kupite kartu</button>

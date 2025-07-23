@@ -166,6 +166,19 @@ public class UserController {
     }
 
     @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @GetMapping("/getMeSafe")
+    public ResponseEntity<?> getMeSafe(HttpServletRequest request) {
+        try {
+            User user = userService.getMe(request);
+            user.setId(null);// ne saljemo korisniku
+            //user.setEmail(hideEmail(user.getEmail()));// posto trazi mail
+            return ResponseEntity.ok(UserMapper.userToUserDto(user));
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
     @PostMapping("/updateMe")
     public ResponseEntity<?> updateUser(@Valid @RequestBody UserDTO userDTO,  HttpServletRequest request) {
         try {

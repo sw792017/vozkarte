@@ -35,6 +35,14 @@ public class StripeServiceImpl {
     public StripeResponse chekoutProduct(ProductRequestDTO productRequest) {
         Stripe.apiKey=secretKey;
 
+        Map<String, String> metadata = new HashMap<>();
+        if(productRequest.getTicketId() == null){
+            throw new RuntimeException("Ticket id je null");
+        }
+        metadata.put("ticketId", String.valueOf(productRequest.getTicketId()));
+        metadata.put("classId", String.valueOf(productRequest.getTicketClass()));
+
+
         SessionCreateParams.LineItem.PriceData.ProductData productData = SessionCreateParams.LineItem.PriceData.ProductData.builder()
                 .setName(productRequest.getName())
                 .build();
@@ -49,6 +57,8 @@ public class StripeServiceImpl {
                 .build();
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setCustomerEmail(productRequest.getEmail()==null?"default@email.com":productRequest.getEmail())
+                .putAllMetadata(metadata)
                 .setSuccessUrl(SuccessUrl)
                 .setCancelUrl(CancelUrl)
                 .addLineItem(lineItem)
@@ -83,6 +93,10 @@ public class StripeServiceImpl {
         response.put("amount_total", session.getAmountTotal());
         response.put("currency", session.getCurrency());
         response.put("name", item.getDescription());
+        response.put("quantity", item.getQuantity());
+        response.put("price", item.getPrice());
+        response.put("ticketId", session.getMetadata().get("ticketId"));
+        response.put("classId", session.getMetadata().get("classId"));
 
         return response;
     }

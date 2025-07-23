@@ -37,24 +37,32 @@ public class Ticket {
     @Column(nullable = false)
     private LocalDateTime arrivalTime;
 
+    @Column( nullable = false)
+    private String startStation;
+
+    @Column( nullable = false)
+    private String endStation;
+
     private double price;
 
-    private double distance;
+    private int numberOfPassengers;
 
     private LocalDateTime purchaseTime;
 
     @Column(nullable = false)
     private boolean returnTicket; // Da li je povratna karta
 
-    @Column(nullable = false)
     private String firstName;
 
-    @Column(nullable = false)
     private String lastName;
 
-    @Column(nullable = false)
     private LocalDate birthDate;
 
-    @Column(nullable = false)
     private String email;
+
+    private String phone;
+
+    private TicketStatus status;
+
+    private String stripePaymentIntentId;
 }

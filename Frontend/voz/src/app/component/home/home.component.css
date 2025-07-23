@@ -581,33 +581,7 @@ body.index {
     font-weight: 400;
     padding: 5px 14px;
 }
-/*.steps li a:before, .steps li p:before {
-  border-bottom: 20px solid transparent;
-  border-left: 10px solid #fff;
-  border-top: 20px solid transparent;
-  content: "";
-  height: 0;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 0;
-  margin-top: -20px;
-}
-.steps li a:after, .steps li p:after {
-  border-bottom: 24px solid transparent;
-    border-left: 11px solid #cc4444;
-    border-top: 24px solid transparent;
-    content: "";
-    height: 0;
-    position: absolute;
-   
-    left: 100%;
-    top: 50%;
-    width: 0;
-    margin-top: -24px;
-    z-index: 1;
-}
-    */
+
 .steps li.active a, .steps li.active p {
   background: #0869b6;
   color: #fff;
@@ -925,7 +899,6 @@ th {
 
 /* Stil za ćelije tabele */
 td {
-  background-color: #f9f9f9;
   padding: 12px 15px;
   text-align: left;
   font-size: 14px;

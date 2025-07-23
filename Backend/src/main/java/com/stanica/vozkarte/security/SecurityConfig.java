@@ -73,7 +73,7 @@ public class SecurityConfig {
                     return config;
                 }))
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                        .requestMatchers("api/user/login", "api/user/register", "/api/ticket/**", "api/stripe/**").permitAll()//api/user/stagod
+                        .requestMatchers("api/user/login", "api/user/register", "api/ticket/**", "api/stripe/**", "api/station/getStations").permitAll()//api/user/stagod
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
