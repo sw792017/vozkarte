@@ -44,6 +44,7 @@ public class TicketServiceImpl implements TicketService {
     private ScheduleRepository scheduleRepository;
     private TicketMapper ticketMapper;
     private UserService userService;
+    private MailService mailService;
 
     @Override
     public Ticket napraviSaOsnovnimPodacia(TicketBasicInfoDTO ticketBasicInfoDTO, KartaPretragaDTO karta, User user) {
@@ -116,11 +117,14 @@ public class TicketServiceImpl implements TicketService {
                 ticket.getStatus().name(),
                 ticket.getLine().getRoute().getTrain().getName()
         );
-        ticket.setQrCode(generisiQr(qrDTO));
+        byte[] qr = generisiQr(qrDTO);
+        ticket.setQrCode(qr);
 
         TicketClass ticketClass = ticketClassRepository.findById(ticketClassId).orElseThrow(() -> new RuntimeException("Klasa nije pronađena"));
         updateBrSlobodnihMesta(ticket, quantity, ticketClass);
         ticketRepository.save(ticket);
+
+        mailService.sendMailAttachments(ticket.getEmail(), "Kupljena karta!", "Hvala vam na kupovini.\nIspod mozete da vidite QR kod", qr);
     }
 
     public static long toUnixTimestamp(LocalDateTime localDateTime) {
@@ -179,6 +183,7 @@ public class TicketServiceImpl implements TicketService {
         }
         ticket.setStatus(TicketStatus.USED);
         ticketRepository.save(ticket);
+        mailService.sendMail(ticket.getEmail(), "Ocitana Karta", "Vasa karta je ocitana i ponistena.");
         return true;
     }
 

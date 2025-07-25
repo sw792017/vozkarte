@@ -110,6 +110,13 @@
 			<version>29.2.0</version>
 		</dependency>
 
+		<!-- mail -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+			<version>3.5.3</version>
+		</dependency>
+
 		<!-- QR kod -->
 		<dependency>
 			<groupId>com.google.zxing</groupId>
