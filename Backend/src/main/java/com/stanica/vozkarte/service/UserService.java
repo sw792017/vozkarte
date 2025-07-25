@@ -10,6 +10,8 @@ import jakarta.servlet.http.HttpServletRequest;
 public interface UserService {
     RegisterUserDTO createUser(RegisterUserDTO userDTO);
     RegisterUserDTO createAdmin(RegisterUserDTO userDTO);
+    RegisterUserDTO createConductor(RegisterUserDTO userDTO);
+
     UserDTO getUserById(Long id);
     UserDTO getUserByEmail(String email);
 

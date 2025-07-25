@@ -24,6 +24,11 @@ import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.comp
 import { RouteListComponent } from './component/route-list/route-list.component';
 import { PogledajRutuComponent } from './component/pogledaj-rutu/pogledaj-rutu.component';
 import { DodatniPodaciOKartiComponent } from './component/dodatni-podaci-o-karti/dodatni-podaci-o-karti.component';
+import { KarteListComponent } from './component/karte-list/karte-list.component';
+import { PogledajKartuComponent } from './component/pogledaj-kartu/pogledaj-kartu.component';
+import { KarteMojeListComponent } from './component/karte-moje-list/karte-moje-list.component';
+import { AddConductorComponent } from './component/add-conductor/add-conductor.component';
+import { SkenirajKartuComponent } from './component/skeniraj-kartu/skeniraj-kartu.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +50,12 @@ import { DodatniPodaciOKartiComponent } from './component/dodatni-podaci-o-karti
     NapraviRutuComponent,
     RouteListComponent,
     PogledajRutuComponent,
-    DodatniPodaciOKartiComponent
+    DodatniPodaciOKartiComponent,
+    KarteListComponent,
+    PogledajKartuComponent,
+    KarteMojeListComponent,
+    AddConductorComponent,
+    SkenirajKartuComponent
   ],
   imports: [
     BrowserModule,

@@ -9,7 +9,6 @@ import com.stanica.vozkarte.exception.EmailAlreadyExistsException;
 import com.stanica.vozkarte.exception.ResourceNotFoundException;
 import com.stanica.vozkarte.mapper.UserMapper;
 import com.stanica.vozkarte.repository.UserRepository;
-import com.stanica.vozkarte.security.CryptoUtil;
 import com.stanica.vozkarte.security.JWTService;
 import com.stanica.vozkarte.security.JwtAuthorizationFilter;
 import com.stanica.vozkarte.service.UserService;
@@ -19,7 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -63,6 +61,21 @@ public class UserServiceImpl implements UserService {
         String hashedPassword = passwordEncoder.encode(userDTO.getPassword());
 
         User user = UserMapper.registerUserDtoToUser(userDTO, "ROLE_ADMIN", hashedPassword);
+
+        User savedUser = userRepository.save(user);
+
+        return UserMapper.userToRegisterUserDto(savedUser);
+    }
+
+    @Override
+    public RegisterUserDTO createConductor(RegisterUserDTO userDTO) {
+        if (userRepository.existsByEmail(userDTO.getEmail())) {
+            throw new EmailAlreadyExistsException("Email već postoji.");
+        }
+
+        String hashedPassword = passwordEncoder.encode(userDTO.getPassword());
+
+        User user = UserMapper.registerUserDtoToUser(userDTO, "ROLE_CONDUCTOR", hashedPassword);
 
         User savedUser = userRepository.save(user);
 

@@ -1,0 +1,26 @@
+<div class="ticket-details">
+  <h2>Detalji karte</h2>
+
+  <p><strong>ID karte:</strong> {{ ticket.id }}</p>
+  <p><strong>Relacija:</strong> {{ ticket.startStation }} → {{ ticket.endStation }}</p>
+  <p><strong>Udaljenost:</strong> {{ ticket.distance }} km</p>
+  <p><strong>Datum polaska:</strong> {{ ticket.departureTime | date:'short' }}</p>
+  <p><strong>Datum dolaska:</strong> {{ ticket.arrivalTime | date:'short' }}</p>
+  <p><strong>Cena:</strong> {{ ticket.price | currency:'RSD' }}</p>
+  <p><strong>Broj putnika:</strong> {{ ticket.numberOfPassengers }}</p>
+  <p><strong>Klasa:</strong> {{ ticket.ticketClass }}</p>
+  <p><strong>Status:</strong> {{ ticket.status }}</p>
+  <p><strong>Povratna karta:</strong> {{ ticket.returnTicket ? 'Da' : 'Ne' }}</p>
+  <p><strong>Ime i prezime Kupca:</strong> {{ ticket.userImeIPrezime }}</p>
+  <p><strong>Ime i prezime Putnika:</strong> {{ ticket.firstName }} {{ ticket.lastName }}</p>
+  <p><strong>Datum rođenja:</strong> {{ ticket.dateOfBirth | date }}</p>
+  <p><strong>Email:</strong> {{ ticket.email }}</p>
+  <p><strong>Telefon:</strong> {{ ticket.phone }}</p>
+  <p><strong>Vreme kupovine:</strong> {{ ticket.purchaseTime | date:'short' }}</p>
+  <p><strong>Račun:</strong> {{ ticket.stripePaymentIntentId }}</p>
+
+  <div class="qr-code">
+    <p><strong>QR kod:</strong></p>
+    <img *ngIf="qrCodeImage" [src]="qrCodeImage" alt="QR Kod" />
+  </div>
+</div>

@@ -65,4 +65,7 @@ public class Ticket {
     private TicketStatus status;
 
     private String stripePaymentIntentId;
+
+    @Lob
+    private byte[] qrCode;  // Čuva sliku QR koda
 }

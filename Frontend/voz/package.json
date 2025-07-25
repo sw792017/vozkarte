@@ -20,6 +20,7 @@
     "@angular/platform-browser-dynamic": "~11.0.9",
     "@angular/router": "~11.0.9",
     "@stripe/stripe-js": "^7.4.0",
+    "@zxing/browser": "^0.1.5",
     "rxjs": "~6.6.0",
     "stripe-angular": "^1.9.3",
     "tslib": "^2.0.0",

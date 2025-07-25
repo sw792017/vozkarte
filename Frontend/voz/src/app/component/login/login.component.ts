@@ -49,4 +49,8 @@ export class LoginComponent {
     (document.getElementById('email') as HTMLInputElement).value = 'peraperic@example.com';     // Admin email
     (document.getElementById('password') as HTMLInputElement).value = 'lozinka123';           // Admin lozinka
   }
+  fillConductorData(): void {
+    (document.getElementById('email') as HTMLInputElement).value = 'kondukter@example.com';     // Admin email
+    (document.getElementById('password') as HTMLInputElement).value = 'lozinka123';           // Admin lozinka
+  }
 }

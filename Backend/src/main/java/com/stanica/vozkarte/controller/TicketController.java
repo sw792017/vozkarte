@@ -13,6 +13,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
@@ -43,6 +44,44 @@ public class TicketController {
     }
 
 */
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getKarte")
+    public ResponseEntity<Page<QrDTO>> getAllTickets(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        Page<QrDTO> qrDTOs = ticketService.getAllQrDto(page, size);
+        return ResponseEntity.ok(qrDTOs);
+    }
+
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('CONDUCTOR')")
+    @GetMapping("/getMojeKarte")
+    public ResponseEntity<Page<QrDTO>> getMyTickets(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            HttpServletRequest request) {
+        Page<QrDTO> qrDTOs = ticketService.getMyQrDto(page, size,  request);
+        return ResponseEntity.ok(qrDTOs);
+    }
+
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('CONDUCTOR')")
+    @GetMapping("/ticket/{id}")
+    public ResponseEntity<TicketDTO> getTicketById(@PathVariable Long id) {
+        TicketDTO dto = ticketService.getTicketById(id);
+        return ResponseEntity.ok(dto);
+    }
+
+    @PreAuthorize("hasRole('CONDUCTOR')")
+    @PostMapping("/verifyQr")
+    public ResponseEntity<?> verifyQrCode(@RequestBody QrScanDTO dto) {
+        try {
+            String encryptedText = dto.getQrText();
+            QrDTO ticket = ticketService.procitajQr(encryptedText);
+            return ResponseEntity.ok(ticket);
+        }catch (Exception e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
     @PostMapping("/kartaFilter")
     public ResponseEntity<Page<KartaPretragaDTO>> getFilteredKarte(@RequestBody FilterDTO filterDTO) {
         // Obrađuje filterDTO koji je stigao iz frontend-a

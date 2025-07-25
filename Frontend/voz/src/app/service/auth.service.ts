@@ -63,6 +63,12 @@ logout(): Observable<any> {
     return this.http.post(`${this.apiUrl}/registerAdmin`, registerData, { headers });
   }
 
+  registerConductor(registerData: any): Observable<any> {
+    const token = sessionStorage.getItem('token');  // Uzima jwt iz sessionStorage
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.post(`${this.apiUrl}/registerConductor`, registerData, { headers });
+  }
+
   // Vraća korisničke podatke koji su sačuvani u aplikaciji
   getUserData() {
     if (this.userData) {

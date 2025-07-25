@@ -166,12 +166,36 @@ public class LineServiceImpl implements LineService {
         }
 
         // Rasporedi za trenutnu liniju
+        int startSeq = schedules.stream()
+                .filter(s -> s.getStation().getId().equals(line.getStartStation().getId()))
+                .findFirst()
+                .map(Schedule::getSequenceNumber)
+                .orElseThrow(() -> new RuntimeException("Start station not found in schedule"));
+
+        int endSeq = schedules.stream()
+                .filter(s -> s.getStation().getId().equals(line.getEndStation().getId()))
+                .findFirst()
+                .map(Schedule::getSequenceNumber)
+                .orElseThrow(() -> new RuntimeException("End station not found in schedule"));
+
+        // Rasporedi koje treba proveriti – samo oni između startSeq i endSeq (ne uključuje endSeq)
         List<Schedule> relevantSchedules = schedules.stream()
-                .sorted(Comparator.comparingInt(Schedule::getSequenceNumber)) // Sortiranje po sequenceNumber
+                .filter(s -> {
+                    int seq = s.getSequenceNumber();
+                    return seq >= startSeq && seq < endSeq;
+                })
                 .collect(Collectors.toList());
 
-        int maxAvailableSeatsClass1 = Integer.MAX_VALUE;
-        int maxAvailableSeatsClass2 = Integer.MAX_VALUE;
+        // Izračunaj minimalan broj slobodnih mesta
+        int maxAvailableSeatsClass1 = relevantSchedules.stream()
+                .mapToInt(Schedule::getAvailableSeatsClass1)
+                .min()
+                .orElse(0);
+
+        int maxAvailableSeatsClass2 = relevantSchedules.stream()
+                .mapToInt(Schedule::getAvailableSeatsClass2)
+                .min()
+                .orElse(0);
 
         // Prolazimo kroz rasporede i nalazimo maksimalna slobodna mesta do poslednje stanice
         for (Schedule schedule : relevantSchedules) {

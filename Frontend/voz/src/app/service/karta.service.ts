@@ -5,11 +5,14 @@ import { loadStripe } from '@stripe/stripe-js';
 import { FilterDTO } from '../model/filter-dto';
 import { TicketBasicInfoDTO } from '../model/ticket-basic-info';
 import { DodatniPodaciDTO } from '../model/dodatni-podaci-dto';
+import { kartaDto } from '../model/karta-dto';
+import { QrDto } from '../model/qr-dto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class KartaService {
+
   private apiUrl = 'http://localhost:8080/api/ticket';  // URL tvoje Spring aplikacije
 
   constructor(private http: HttpClient) {}
@@ -21,6 +24,39 @@ export class KartaService {
       size: size.toString()
     };
     return this.http.get<any>(`${this.apiUrl}/kartaFilter`);
+  }
+
+  posaljiQrSadrzaj(qrText: string): Observable<any> {
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.post(`${this.apiUrl}/verifyQr`, { qrText }, { headers });
+  }
+
+  getKartePregled(page: number, size: number) {
+    const params = {
+      page: page.toString(),
+      size: size.toString()
+    };
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.get<any>(`${this.apiUrl}/getKarte`, { params, headers });
+  }
+
+  getMojeKartePregled(page: number, size: number) {
+    const params = {
+      page: page.toString(),
+      size: size.toString()
+    };
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.get<any>(`${this.apiUrl}/getMojeKarte`, { params, headers });
+  }
+
+  getTicketById(ticketId: number) {
+    const token = sessionStorage.getItem('token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    console.log(`${this.apiUrl}/getKarta/${ticketId}`);
+    return this.http.get<kartaDto>(`${this.apiUrl}/ticket/${ticketId}`, { headers });
   }
 
   getFilteredKarte(filterDTO: FilterDTO): Observable<any> {

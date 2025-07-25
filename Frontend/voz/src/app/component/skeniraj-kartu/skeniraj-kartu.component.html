@@ -1,0 +1,25 @@
+<div class="qr-container">
+  <h2>Skeniranje karte</h2>
+  <video #video width="300" height="300" style="border: 1px solid black"></video>
+
+  <div *ngIf="rezultat">
+    <h3>Rezultat:</h3>
+    <p>{{ rezultat }}</p>
+    <!-- dugme za slanje rezultata backendu ako treba -->
+  </div>
+
+  <div *ngIf="validiranaKarta">
+    <h3>Karta validirana</h3>
+    <p><strong>Voz:</strong> {{ validiranaKarta.train }}</p>
+    <p><strong>Stanica polaska:</strong> {{ validiranaKarta.startStation }}</p>
+    <p><strong>Stanica dolaska:</strong> {{ validiranaKarta.endStation }}</p>
+    <p><strong>Datum i vreme polaska:</strong> {{ validiranaKarta.departureTime | date:'short' }}</p>
+    <p><strong>Broj putnika:</strong> {{ validiranaKarta.numberOfPassengers }}</p>
+    <p><strong>Status:</strong> {{ validiranaKarta.status }}</p>
+    <p><strong>Povratna:</strong> {{ validiranaKarta.returnTicket ? 'Da' : 'Ne' }}</p>
+  </div>
+
+  <div *ngIf="!validiranaKarta && greska">
+    <p class="error">{{ greska }}</p>
+  </div>
+</div>

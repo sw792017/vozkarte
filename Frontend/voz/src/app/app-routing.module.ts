@@ -16,6 +16,11 @@ import { NapraviRutuComponent } from './component/napravi-rutu/napravi-rutu.comp
 import { RouteListComponent } from './component/route-list/route-list.component';
 import { PogledajRutuComponent } from './component/pogledaj-rutu/pogledaj-rutu.component';
 import { DodatniPodaciOKartiComponent } from './component/dodatni-podaci-o-karti/dodatni-podaci-o-karti.component';
+import { PogledajKartuComponent } from './component/pogledaj-kartu/pogledaj-kartu.component';
+import { KarteListComponent } from './component/karte-list/karte-list.component';
+import { KarteMojeListComponent } from './component/karte-moje-list/karte-moje-list.component';
+import { AddConductorComponent } from './component/add-conductor/add-conductor.component';
+import { SkenirajKartuComponent } from './component/skeniraj-kartu/skeniraj-kartu.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -25,6 +30,7 @@ const routes: Routes = [
   { path: 'profile', component:ProfileComponent },
   { path: 'user-list', component:UserListComponent },
   { path: 'dodaj-admin', component:AddAdminComponent },
+  { path: 'dodaj-konduktera', component:AddConductorComponent },
   { path: 'user-profile/:id', component: UserProfileComponent },
   { path: 'success', component: SuccessComponent },
   { path: 'cancel', component: CancelComponent },
@@ -34,6 +40,10 @@ const routes: Routes = [
   { path: 'pogledaj-rute', component: RouteListComponent },
   { path: 'ruta/:id', component: PogledajRutuComponent },
   { path: 'dodatniPodaci/:id', component: DodatniPodaciOKartiComponent },
+  { path: 'pogledajKarte', component: KarteListComponent },
+  { path: 'karte-istorija', component: KarteMojeListComponent },
+  { path: 'pogledajKartu/:id', component: PogledajKartuComponent },
+  { path: 'skeniraj-kartu', component: SkenirajKartuComponent },
 ];
 
 @NgModule({

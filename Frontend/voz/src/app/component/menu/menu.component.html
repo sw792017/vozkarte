@@ -27,5 +27,16 @@
       <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
       <a href="#" (click)="onLogout()">Logout</a>
     </li>
+
+    <!-- Za konduktere -->
+    <li *ngIf="user && user.role === 'ROLE_CONDUCTOR'" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+      <a routerLink="/profile" style="text-decoration: none; background-color: greenyellow;">
+        {{ user.firstName }} {{ user.lastName }} (Kondukter)
+      </a>
+      <a routerLink="/">Kupovina karte</a>
+      <a routerLink="/skeniraj-kartu">Skeniraj kartu</a>
+      <a routerLink="/karte-istorija">Istorija kupljenih karata</a>
+      <a href="#" (click)="onLogout()">Logout</a>
+    </li>
   </ul>
 </nav>

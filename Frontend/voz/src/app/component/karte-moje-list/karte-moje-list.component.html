@@ -1,0 +1,40 @@
+<div class="ticket-list">
+  <h2>Lista karata</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Voz</th>
+        <th>Stanica polaska</th>
+        <th>Stanica dolaska</th>
+        <th>Datum polaska</th>
+        <th>Broj putnika</th>
+        <th>Status</th>
+        <th>Pogledaj</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ticket of tickets">
+        <td>{{ ticket.train }}</td>
+        <td>{{ ticket.startStation }}</td>
+        <td>{{ ticket.endStation }}</td>
+        <td>{{ ticket.departureTime | date: 'short' }}</td>
+        <td>{{ ticket.numberOfPassengers }}</td>
+        <td>{{ ticket.status }}</td>
+        <td>
+          <button (click)="viewTicketDetails(ticket.ticketId)">Pogledaj</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Paginacija -->
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">Prethodna</button>
+    <span>Strana {{ currentPage + 1 }} od {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Sledeća</button>
+  </div>
+
+  <div class="total-info">
+    <p>Ukupan broj karata: {{ totalTickets }}</p>
+  </div>
+</div>

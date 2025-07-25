@@ -125,6 +125,20 @@ public class UserController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/registerConductor")
+    public ResponseEntity<?> createConductor(@Valid @RequestBody RegisterUserDTO userDTO, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
+        }
+        try {
+            RegisterUserDTO savedUser = userService.createConductor(userDTO);
+            return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
+        } catch (EmailAlreadyExistsException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/users")
     public Page<User> getAllUsers(@RequestParam int page, @RequestParam int size) {
         Pageable pageable = PageRequest.of(page, size);
@@ -152,7 +166,7 @@ public class UserController {
         }
     }
 
-    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('CONDUCTOR')")
     @GetMapping("/getMe")
     public ResponseEntity<?> getMe(HttpServletRequest request) {
         try {
@@ -165,7 +179,7 @@ public class UserController {
         }
     }
 
-    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('CONDUCTOR')")
     @GetMapping("/getMeSafe")
     public ResponseEntity<?> getMeSafe(HttpServletRequest request) {
         try {
@@ -178,7 +192,7 @@ public class UserController {
         }
     }
 
-    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN') or hasRole('CONDUCTOR')")
     @PostMapping("/updateMe")
     public ResponseEntity<?> updateUser(@Valid @RequestBody UserDTO userDTO,  HttpServletRequest request) {
         try {
