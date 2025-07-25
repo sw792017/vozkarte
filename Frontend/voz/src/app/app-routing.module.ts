@@ -21,6 +21,8 @@ import { KarteListComponent } from './component/karte-list/karte-list.component'
 import { KarteMojeListComponent } from './component/karte-moje-list/karte-moje-list.component';
 import { AddConductorComponent } from './component/add-conductor/add-conductor.component';
 import { SkenirajKartuComponent } from './component/skeniraj-kartu/skeniraj-kartu.component';
+import { PregledVozovaComponent } from './component/pregled-vozova/pregled-vozova.component';
+import { PregledStanicaComponent } from './component/pregled-stanica/pregled-stanica.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -44,6 +46,8 @@ const routes: Routes = [
   { path: 'karte-istorija', component: KarteMojeListComponent },
   { path: 'pogledajKartu/:id', component: PogledajKartuComponent },
   { path: 'skeniraj-kartu', component: SkenirajKartuComponent },
+  { path: 'pregled-vozova', component: PregledVozovaComponent },
+  { path: 'pregled-stanica', component: PregledStanicaComponent },
 ];
 
 @NgModule({

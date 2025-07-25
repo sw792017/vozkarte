@@ -1,0 +1,16 @@
+<h2>🚆 Svi vozovi</h2>
+<table>
+  <tr>
+    <th>Ime</th><th>Sedista Klase 1</th><th>Sedista Klasa 2</th><th>Brzina</th>
+  </tr>
+  <tr *ngFor="let voz of vozovi">
+    <td>{{ voz.name }}</td>
+    <td>{{ voz.seatsClass1 }}</td>
+    <td>{{ voz.seatsClass2 }}</td>
+    <td>{{ voz.speed }} km/h</td>
+  </tr>
+</table>
+
+<button (click)="prethodnaStranica()" [disabled]="trenutnaStranica === 0">⬅</button>
+{{ trenutnaStranica + 1 }} / {{ ukupnoStranica }}
+<button (click)="sledecaStranica()" [disabled]="trenutnaStranica + 1 >= ukupnoStranica">➡</button>

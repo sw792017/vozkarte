@@ -1,0 +1,42 @@
+.user-list {
+  margin: 20px;
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination button {
+  padding: 10px;
+  margin: 0 10px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+}
+
+.pagination button[disabled] {
+  cursor: not-allowed;
+  background-color: #e0e0e0;
+}
+
+.total-info {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+}

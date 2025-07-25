@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <h2>Pregled Stanica</h2>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Naziv</th>
+        <th>Longitude (X)</th>
+        <th>Latitude (Y)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let stanica of stanice">
+        <td>{{ stanica.id }}</td>
+        <td>{{ stanica.name }}</td>
+        <td>{{ stanica.x }}</td>
+        <td>{{ stanica.y }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="d-flex justify-content-between">
+    <button class="btn btn-primary" (click)="prethodna()" [disabled]="trenutnaStranica === 0">
+      ⬅ Prethodna
+    </button>
+
+    <span>Stranica {{ trenutnaStranica + 1 }} od {{ ukupnoStranica }}</span>
+
+    <button class="btn btn-primary" (click)="sledeca()" [disabled]="trenutnaStranica >= ukupnoStranica - 1">
+      Sledeća ➡
+    </button>
+  </div>
+</div>

@@ -8,6 +8,8 @@ import com.stanica.vozkarte.repository.TrainRepository;
 import com.stanica.vozkarte.service.TrainService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -42,5 +44,11 @@ public class TrainServiceImp implements TrainService {
         return trains.stream()
                 .map(TrainMapper::TrainToTrainDto)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Page<TrainDTO> getAllTrainsPage(Pageable pageable){
+        return trainRepository.findAll(pageable)
+                .map(TrainMapper::TrainToTrainDto);
     }
 }

@@ -44,6 +44,12 @@ public class StationController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
     }
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getTrainsPage")
+    public ResponseEntity<Page<TrainDTO>> getAllTrains(Pageable pageable) {
+        Page<TrainDTO> trainPage = trainService.getAllTrainsPage(pageable);
+        return ResponseEntity.ok(trainPage);
+    }
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/addStation")
@@ -69,6 +75,18 @@ public class StationController {
         }
 
         // Vraćamo listu stanica sa statusom OK (200)
+        return new ResponseEntity<>(stations, HttpStatus.OK);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getStationsPage")
+    public ResponseEntity<?> getAllStationsPage(Pageable pageable) {
+        Page<StationDTO> stations = stationService.getAllStationsPage(pageable);
+
+        if (stations.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+
         return new ResponseEntity<>(stations, HttpStatus.OK);
     }
 

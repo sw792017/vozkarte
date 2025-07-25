@@ -7,6 +7,8 @@ import com.stanica.vozkarte.repository.StationRepository;
 import com.stanica.vozkarte.repository.TrainRepository;
 import com.stanica.vozkarte.service.StationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.stanica.vozkarte.mapper.StationMapper;
 
@@ -46,5 +48,11 @@ public class StationServiceImpl implements StationService {
                 .map(StationMapper::StationtoStationDto)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public Page<StationDTO> getAllStationsPage(Pageable pageable){
+        return stationRepository.findAll(pageable).map(StationMapper::StationtoStationDto);
+    }
+
 
 }

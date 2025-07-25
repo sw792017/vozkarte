@@ -35,6 +35,17 @@ export class StationService {
     return this.http.get<any>(`${this.apiUrl}/getTrains`, { headers });
   }
 
+  getAllTrainsPage(page: number, size: number) {
+    const params = new HttpParams()
+    .set('page', page.toString())
+    .set('size', size.toString());
+
+    const token = sessionStorage.getItem('token');  // Uzima JWT token iz sessionStorage
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    return this.http.get<any>(`${this.apiUrl}/getTrainsPage`, { headers, params });
+  }
+
   addStation(stationDTO: StationDTO): Observable<any> {
     const token = sessionStorage.getItem('token');  // Uzima JWT iz sessionStorage
 
@@ -50,6 +61,17 @@ export class StationService {
     //const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
     return this.http.get<any>(`${this.apiUrl}/getStations`);//, { headers });
+  }
+
+  getAllStationsPage(page: number, size: number): Observable<Page<StationDTO>> {
+    const params = new HttpParams()
+      .set('page', page.toString())
+      .set('size', size.toString());
+
+    const token = sessionStorage.getItem('token');  // Uzima JWT token iz sessionStorage
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    return this.http.get<Page<StationDTO>>(`${this.apiUrl}/getStationsPage`, { headers, params });
   }
 
   addRoute(routeDTO: RouteDTO): Observable<any> {

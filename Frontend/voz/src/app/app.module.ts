@@ -29,6 +29,8 @@ import { PogledajKartuComponent } from './component/pogledaj-kartu/pogledaj-kart
 import { KarteMojeListComponent } from './component/karte-moje-list/karte-moje-list.component';
 import { AddConductorComponent } from './component/add-conductor/add-conductor.component';
 import { SkenirajKartuComponent } from './component/skeniraj-kartu/skeniraj-kartu.component';
+import { PregledVozovaComponent } from './component/pregled-vozova/pregled-vozova.component';
+import { PregledStanicaComponent } from './component/pregled-stanica/pregled-stanica.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +57,9 @@ import { SkenirajKartuComponent } from './component/skeniraj-kartu/skeniraj-kart
     PogledajKartuComponent,
     KarteMojeListComponent,
     AddConductorComponent,
-    SkenirajKartuComponent
+    SkenirajKartuComponent,
+    PregledVozovaComponent,
+    PregledStanicaComponent
   ],
   imports: [
     BrowserModule,
