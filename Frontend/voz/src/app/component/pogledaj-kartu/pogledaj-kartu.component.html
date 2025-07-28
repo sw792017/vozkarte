@@ -3,7 +3,7 @@
 
   <p><strong>ID karte:</strong> {{ ticket.id }}</p>
   <p><strong>Relacija:</strong> {{ ticket.startStation }} → {{ ticket.endStation }}</p>
-  <p><strong>Udaljenost:</strong> {{ ticket.distance }} km</p>
+  <p><strong>Udaljenost:</strong> {{ ticket.distance | number: '1.0-0' }} km</p>
   <p><strong>Datum polaska:</strong> {{ ticket.departureTime | date:'short' }}</p>
   <p><strong>Datum dolaska:</strong> {{ ticket.arrivalTime | date:'short' }}</p>
   <p><strong>Cena:</strong> {{ ticket.price | currency:'RSD' }}</p>

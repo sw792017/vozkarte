@@ -8,6 +8,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class LineSpecification {
 
@@ -39,6 +40,12 @@ public class LineSpecification {
                     predicate = criteriaBuilder.and(predicate,
                             criteriaBuilder.equal(root.get("endStation").get("id"), filterDTO.getEndStationId()));
                 }
+
+                // departureTime je u budućnosti
+                predicate = criteriaBuilder.and(predicate, criteriaBuilder.greaterThanOrEqualTo(
+                        root.get("departureTime"),
+                        LocalDateTime.now()
+                ));
 
                 return predicate; // Vraćamo konačni predicate
             }
